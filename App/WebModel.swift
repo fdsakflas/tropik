@@ -32,6 +32,11 @@ final class WebModel: NSObject, ObservableObject {
         view.scrollView.backgroundColor = .clear
         view.scrollView.bounces = false
         view.scrollView.contentInsetAdjustmentBehavior = .never
+        NotificationCenter.default.addObserver(forName: Band.changed, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.view.evaluateJavaScript("window.tropikOpaska && window.tropikOpaska()", completionHandler: nil)
+            }
+        }
         load()
     }
 
@@ -77,6 +82,16 @@ final class WebModel: NSObject, ObservableObject {
             return await Status.current()
         case "steps":
             return await Steps.lastWeek()
+        case "band":
+            return Band.read()
+        case "bandClear":
+            Band.clear()
+            return true
+        case "shortcuts":
+            // Sama aplikacja Skróty albo gotowy skrót „Opaska”, po którym iOS wraca do Progress.
+            let run = "shortcuts://x-callback-url/run-shortcut?name=Opaska&x-success=tropik%3A%2F%2Fopaska"
+            guard let url = URL(string: body["run"] as? Bool == true ? run : "shortcuts://") else { return false }
+            return await UIApplication.shared.open(url)
         case "askNotif":
             await Reminders.ask()
             return await Status.current()

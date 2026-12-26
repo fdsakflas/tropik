@@ -1,0 +1,19 @@
+name: Proba
+options: {bundleIdPrefix: pl.tropik, deploymentTarget: {iOS: "26.0"}}
+settings: {base: {SWIFT_VERSION: "5.0", GENERATE_INFOPLIST_FILE: YES}}
+targets:
+  Dane:
+    type: application
+    platform: iOS
+    sources: [Dane]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: pl.tropik.dane, INFOPLIST_KEY_CFBundleDisplayName: Opaska Test, INFOPLIST_KEY_NSHealthShareUsageDescription: Test, INFOPLIST_KEY_NSHealthUpdateUsageDescription: Test, CODE_SIGN_ENTITLEMENTS: Dane/d.entitlements, INFOPLIST_KEY_UILaunchScreen_Generation: YES}}
+  Kierowca:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Kierowca]
+    dependencies: [{target: Dane}]
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: pl.tropik.kierowca, TEST_TARGET_NAME: Dane}}
+schemes:
+  Proba:
+    build: {targets: {Dane: all, Kierowca: [test]}}
+    test: {targets: [Kierowca]}

@@ -1,0 +1,44 @@
+name: Proba skrótu
+on: {push: {branches: [proba-skrotow]}}
+permissions: {contents: write}
+jobs:
+  p:
+    runs-on: xcode-27
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          brew install xcodegen >/dev/null; xcodegen generate -q; (cd proba && xcodegen generate -q)
+          mkdir -p /tmp/cmd /tmp/out w
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,re,sys
+          d=json.load(sys.stdin)['devices']
+          r=sorted((k for k in d if re.search(r'iOS-\d+-\d+$',k) and d[k]),key=lambda k:[int(p) for p in re.findall(r'\d+',k)])[-1]
+          print([x for x in d[r] if re.match(r'iPhone \d+( Pro)?$',x['name'])][0]['udid'])")
+          echo "ID=$ID" >> $GITHUB_ENV
+          (xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID"; xcrun simctl spawn "$ID" defaults write -g AppleLanguages -array pl-PL; xcrun simctl spawn "$ID" defaults write -g AppleLocale pl_PL; xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID") > boot.log 2>&1 &
+          B=$!
+          (cd proba && xcodebuild -project Proba.xcodeproj -scheme Proba -destination "id=$ID" -derivedDataPath b CODE_SIGN_IDENTITY=- build-for-testing 2>&1 | grep -E "error|BUILD|SUCC|FAIL" | tail -15) &
+          C=$!
+          xcodebuild -project Tropik.xcodeproj -scheme Tropik -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGN_IDENTITY=- build 2>&1 | grep -E "error|BUILD" | tail -15
+          wait $B $C; xcrun simctl install "$ID" build/Build/Products/Release-iphonesimulator/Tropik.app
+      - run: |
+          git config --global user.name github-actions; git config --global user.email github-actions@users.noreply.github.com
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          (cd proba && TEST_RUNNER_X=1 xcodebuild -project Proba.xcodeproj -scheme Proba -destination "id=$ID" -derivedDataPath b CODE_SIGN_IDENTITY=- test-without-building > /tmp/test.log 2>&1; echo koniec >> /tmp/test.log) &
+          cd w; git init -q -b proba-wynik; N=1; git init -q ../c; T=$((SECONDS+1100)); echo start > s.txt; git add -A; git commit -qm s; git push -qf "$U" proba-wynik
+          while [ $SECONDS -lt $T ]; do
+            if git -C ../c fetch -q --depth 1 "$U" proba-cmd 2>/dev/null; then
+              while git -C ../c cat-file -e FETCH_HEAD:$N.txt 2>/dev/null; do
+                git -C ../c show FETCH_HEAD:$N.txt > /tmp/cmd/$N.tmp; mv /tmp/cmd/$N.tmp /tmp/cmd/$N.txt
+                for i in $(seq 150); do [ -f /tmp/out/$N.txt ] && break; sleep 0.5; done
+                sips -Z 1300 -s format jpeg /tmp/out/$N.png --out $N.jpg >/dev/null 2>&1 || true; cp /tmp/out/$N.txt . || tail -30 /tmp/test.log > $N.txt
+                D="$(xcrun simctl get_app_container $ID pl.tropik.trening data 2>/dev/null)/Library/Application Support/Tropik"; cp "$D"/*.json . 2>/dev/null || true
+                git add -A; git commit -qm $N; git push -qf "$U" proba-wynik
+                grep -qx end $N.txt && exit 0
+                N=$((N+1))
+              done
+            fi
+            grep -qx koniec /tmp/test.log && { tail -40 /tmp/test.log > koniec.txt; git add -A; git commit -qm k; git push -qf "$U" proba-wynik; exit 0; }
+            sleep 2
+          done
