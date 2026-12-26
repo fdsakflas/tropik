@@ -31,7 +31,7 @@ struct SenView: View {
             .scrollContentBackground(.hidden)
             .background(Color.tlo)
             .navigationTitle("Sen")
-            .navigationSubtitle("Cel \(czasSnu(dane.celSnu))")
+            .podtytul("Cel \(czasSnu(dane.celSnu))")
             .toolbar {
                 ToolbarItem { Menu("Więcej", systemImage: "ellipsis") { Button("Wpisz sen ręcznie", systemImage: "pencil") {} } }
             }

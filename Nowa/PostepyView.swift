@@ -21,7 +21,7 @@ struct PostepyView: View {
             }
             .background(Color.tlo)
             .navigationTitle("Postępy")
-            .navigationSubtitle("Ostatnie 7 dni")
+            .podtytul("Ostatnie 7 dni")
         }
     }
 

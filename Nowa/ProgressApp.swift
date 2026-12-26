@@ -68,3 +68,10 @@ struct PasekSesji: View {
 extension ShapeStyle where Self == Color {
     static var limonka: Color { Color.limonka }
 }
+
+extension View {
+    /// Czytelny podtytuł pod dużym tytułem ekranu.
+    func podtytul(_ t: String) -> some View {
+        toolbar { ToolbarItem(placement: .largeSubtitle) { Text(t).font(.subheadline).foregroundStyle(.secondary) } }
+    }
+}

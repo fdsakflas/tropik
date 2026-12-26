@@ -8,7 +8,7 @@ struct DzisView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section { teraz.listRowInsets(.init(top: 4, leading: 20, bottom: 20, trailing: 20)) }
+                Section { teraz.listRowInsets(.init(top: 4, leading: 16, bottom: 20, trailing: 16)) }
                     .listRowBackground(Color.clear).listRowSeparator(.hidden)
                 Section { opaska } header: {
                     HStack {
@@ -25,7 +25,7 @@ struct DzisView: View {
             .scrollContentBackground(.hidden)
             .background(Color.tlo)
             .navigationTitle("Dziś")
-            .navigationSubtitle(dane.teraz.formatted(.dateTime.weekday(.wide).day().month(.wide)))
+            .podtytul(dane.teraz.formatted(.dateTime.weekday(.wide).day().month(.wide)))
             .toolbar { ToolbarItem { Button("Profil", systemImage: "person") {} } }
         }
     }

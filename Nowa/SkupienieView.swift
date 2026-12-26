@@ -25,7 +25,7 @@ struct SkupienieView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.tlo)
             .navigationTitle("Skupienie")
-            .navigationSubtitle("Dziś \(dane.skupienie(dane.dzis)) min")
+            .podtytul("Dziś \(dane.skupienie(dane.dzis)) min")
         }
     }
 }
@@ -83,7 +83,7 @@ struct PrzerwanieView: View {
             Spacer()
             Text("Teraz \(dane.sesja?.co.lowercased() ?? "nauka")").font(.system(size: 52, weight: .bold))
             if let s = dane.sesja {
-                Text("\(aplikacja) poczeka. Koniec o \(s.koniec.formatted(date: .omitted, time: .shortened)).").font(.title3).foregroundStyle(.secondary)
+                Text("\(aplikacja) poczeka. Koniec o \(s.koniec.addingTimeInterval(dane.przesuniecie).formatted(date: .omitted, time: .shortened)).").font(.title3).foregroundStyle(.secondary)
             }
             Spacer()
             Button(action: wracam) { Text("Wracam").font(.headline).frame(maxWidth: .infinity, minHeight: 36).foregroundStyle(.black) }

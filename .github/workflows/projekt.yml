@@ -19,7 +19,10 @@ jobs:
           d=json.load(sys.stdin)['devices']
           r=sorted((k for k in d if re.search(r'iOS-\d+-\d+$',k) and d[k]),key=lambda k:[int(p) for p in re.findall(r'\d+',k)])[-1]
           print([x for x in d[r] if re.match(r'iPhone \d+( Pro)?$',x['name'])][0]['udid'])")
-          echo "$ID" > /tmp/id; xcrun simctl boot "$ID"
+          echo "$ID" > /tmp/id; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" >/dev/null
+          xcrun simctl spawn "$ID" defaults write -g AppleICUForce24HourTime -bool true
+          xcrun simctl spawn "$ID" defaults write -g AppleLocale pl_PL
+          xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"
           brew install xcodegen >/dev/null && cd Nowa && xcodegen generate -s projekt.yml
           set -o pipefail
           xcodebuild -project Nowa.xcodeproj -scheme Nowa -configuration Debug -sdk iphonesimulator \

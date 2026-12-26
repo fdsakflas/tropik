@@ -37,7 +37,7 @@ struct TreningView: View {
             .listStyle(.plain)
             .background(Color.tlo)
             .navigationTitle("Trening")
-            .navigationSubtitle("\(dane.treningiWTygodniu) z 3 w tym tygodniu")
+            .podtytul("\(dane.treningiWTygodniu) z 3 w tym tygodniu")
             .navigationDestination(for: Cwiczenie.self) { CwiczenieView(c: $0) }
             .safeAreaInset(edge: .bottom) {
                 Button { droga = [Self.plan[0]] } label: { Text("Zacznij trening").font(.headline).frame(maxWidth: .infinity, minHeight: 36).foregroundStyle(.black) }
@@ -61,16 +61,16 @@ struct CwiczenieView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             HStack {
-                Button("Mniej", systemImage: "minus") { ile = max(0, ile - 1) }
+                Button { ile = max(0, ile - 1) } label: { Label("Mniej", systemImage: "minus").frame(width: 30, height: 30) }
                 Spacer()
                 VStack(spacing: 0) {
                     Text("\(ile)").font(.system(size: 84, weight: .semibold)).monospacedDigit().contentTransition(.numericText(value: Double(ile)))
                     Text("seria \(seria) z \(c.serie)").foregroundStyle(.secondary)
                 }
                 Spacer()
-                Button("Więcej", systemImage: "plus") { ile += 1 }
+                Button { ile += 1 } label: { Label("Więcej", systemImage: "plus").frame(width: 30, height: 30) }
             }
-            .labelStyle(.iconOnly).font(.title2).buttonStyle(.glass).buttonBorderShape(.circle).controlSize(.extraLarge)
+            .labelStyle(.iconOnly).font(.title2).buttonStyle(.glass).buttonBorderShape(.circle).controlSize(.large)
             .padding(.vertical, 18)
             Button { withAnimation { seria = min(c.serie, seria + 1) } } label: {
                 Text("Seria zrobiona").font(.headline).frame(maxWidth: .infinity, minHeight: 36).foregroundStyle(.black)
