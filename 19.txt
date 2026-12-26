@@ -1,0 +1,50 @@
+2 [201,437] Progress
+1 [201,437] Progress
+1 [201,437] Dziś, region
+1 [201,112] nagłówek sekcji
+48 [85,90] Sobota, 26 grudnia = Sobota, 26 grudnia
+1 [85,120] Dziś = 1
+48 [62,120] Dziś = Dziś
+9 [363,118] Profil
+1 [201,189] Trening A = 2
+48 [120,189] Trening A = Trening A
+48 [130,221] 5 ćwiczeń, około 25 minut = 5 ćwiczeń, około 25 minut
+9 [201,503] Zacznij trening
+43 [201,604] Treningi w tym tygodniu: 0 z 3
+9 [201,693] Test na start Sprawdź, ile Ci wychodzi
+1 [201,768] Nawyki Mam gorszy dzień = 2
+48 [68,767] Nawyki = Nawyki
+9 [319,769] Mam gorszy dzień = 2
+40 [201,826] Trening 0 z 3 w tym tygodniu = 0
+40 [201,888] Telefon na noc poza pokojem Godzinę przed snem na ładowarkę = 0
+40 [201,950] Kroki Jeszcze brak, na razie tylko mierzysz = 0
+1 [201,1025] Zdrowie = 2
+48 [72,1025] Zdrowie = Zdrowie
+9 [105,1112] Kroki – dotknij, żeby wpisać
+9 [296,1112] Sen – łóżko o 22:30
+48 [77,1212] Woda = Woda
+48 [43,1260] 0 = 0
+48 [57,1287] szklanek = szklanek
+9 [161,1276] Dodaj szklankę wody
+9 [296,1248] Skupienie 0 min dzisiaj
+48 [123,1328] Tydzień liczy się od 2 treningów. = Tydzień liczy się od 2 treningów.
+9 [122,1358] Zrób pauzę w tym tygodniu
+1 [384,437] Pasek przewijania pionowego, 1 strona = 0%
+1 [201,856] Pasek przewijania poziomego, 1 strona = 0%
+1 [384,437] Pasek przewijania pionowego, 1 strona = 0%
+1 [201,856] Pasek przewijania poziomego, 1 strona = 0%
+9 [54,809] Dziś
+43 [54,801] Dom
+48 [54,822] Dziś
+9 [127,809] Trening
+43 [127,800] Hantel
+48 [127,822] Trening
+9 [200,809] Nawyki
+43 [201,800] Lista Kontrolna Ze Znakami Zaznaczenia
+48 [201,822] Nawyki
+9 [274,809] Postępy
+43 [274,801] Wykres Słupkowy
+48 [274,822] Postępy
+9 [347,809] Profil
+43 [347,801] Sylwetka Osoby
+48 [347,822] Profil
