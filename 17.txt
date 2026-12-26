@@ -1,0 +1,4 @@
+xy 199 140
+wait 1
+down
+wait 2
