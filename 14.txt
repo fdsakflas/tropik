@@ -1,0 +1,10 @@
+2 [201,437] Skróty
+45 [201,769] Szukaj
+43 [62,768] Szukaj
+9 [337,769] Dyktuj
+9 [337,769] Dyktuj
+9 [64,817] cofnij
+9 [132,817] przywróć
+9 [201,819] informacje
+9 [270,816] Udostępnij
+9 [338,819] odtwarzaj
