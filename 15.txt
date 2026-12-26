@@ -1,0 +1,32 @@
+2 [201,437] Skróty
+9 [38,100] Anuluj
+48 [201,100] Aplikacja
+48 [221,154] Fitness
+48 [221,199] Hasła
+48 [221,244] Kalendarz
+48 [221,289] Kierowca-Runner
+48 [221,334] Kontakty
+48 [221,379] Mapy
+48 [221,424] News
+48 [221,469] Opaska Test
+48 [221,514] Pilot
+48 [221,559] Pliki
+48 [221,604] Podgląd
+48 [221,649] Portfel
+48 [221,694] Progress
+48 [221,739] Przypomnienia
+48 [221,784] Safari
+48 [221,829] Siri
+48 [221,874] Skaner kodów
+48 [221,919] Ustawienia
+48 [164,142] Watch
+48 [164,142] Wiadomości
+48 [164,142] Zdjęcia
+48 [164,142] Zdrowie
+1 [384,472] Pasek przewijania pionowego, 2 strony = 0%
+1 [201,856] Pasek przewijania poziomego, 1 strona = 0%
+24 [201,468] Pasek narzędzi
+45 [201,822] Szukaj
+9 [350,822] Dyktuj
+43 [50,821] Szukaj
+9 [350,822] Dyktuj
