@@ -1,0 +1,38 @@
+launch pl.tropik.dane
+wait 4
+xy 150 457
+wait 1
+up
+wait 1
+up
+wait 1
+xy 201 678
+wait 2
+xy 200 600
+wait 1
+xy 201 747
+wait 3
+launch com.apple.shortcuts
+wait 2
+xy 201 810
+wait 1
+url shortcuts://create-shortcut
+wait 2
+xy 180 471
+wait 1
+type Find Health
+wait 1
+xy 201 825
+wait 1
+xy 180 220
+wait 2
+xy 201 330
+wait 3
+xy 328 701
+wait 1
+xy 201 786
+wait 2
+xy 200 519
+wait 1
+xy 201 747
+wait 3
