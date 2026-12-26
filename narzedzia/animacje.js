@@ -29,7 +29,20 @@ const an=(a,b,c)=>{const u=wp(a).sub(wp(b)),v=wp(c).sub(wp(b));return Math.round
 const rep=(n,p,o)=>{const e=wp('lowerarm_l'),h=wp('hand_l'),f=e.clone().sub(h).normalize(),t=wp('pelvis').sub(wp('neck_01')).normalize(),ar=e.clone().sub(wp('upperarm_l')).normalize();log.push(`${n} ${p.toFixed(2)} łokieć ${an('upperarm_l','lowerarm_l','hand_l')} przedramię od pionu bok ${Math.round(Math.atan2(f.z,f.y)*57.3)} przód ${Math.round(Math.atan2(f.x,f.y)*57.3)} ramię-tułów ${Math.round(ar.angleTo(t)*57.3)} biodro ${an('neck_01','thigh_l','calf_l')} kolano ${an('thigh_l','calf_l','foot_l')} bark ${wp('upperarm_l').toArray().map(v=>v.toFixed(2))} głowa ${wp('Head').toArray().map(v=>v.toFixed(2))} poza zasięgiem ${o.map(v=>v.toFixed(3))}`)};
 const lin=(a,b,p)=>a+(b-a)*p;
 const PB=PU.ball_l.p.clone().setX(0);const WB=grab('pompki_wyzej',0).ball_l.p.clone().setX(0);
+const full=(clip,p)=>{const src=bl(clip,p);for(const k in B)B[k].quaternion.copy(src[k].q);B.pelvis.position.copy(src.pelvis.p);up();return src};
+const reArm=(src,s,h)=>{const m=wp('upperarm_'+s).add(wp('hand_'+s)).multiplyScalar(.5),pole=wp('lowerarm_'+s).sub(m);const w=src['hand_'+s].w;B['uppertwist_'+s].quaternion.identity();up();const o=limb('upperarm_'+s,'lowerarm_'+s,'hand_'+s,'shhalf_'+s,'elhalf_'+s,h,pole);hand(s,w);return o};
+const reLeg=(src,s,h,w,pole)=>{const o=limb('thigh_'+s,'calf_'+s,'foot_'+s,'hiphalf_'+s,'knhalf_'+s,h,pole);setW('foot_'+s,w);setW('ball_'+s,w.clone().multiply(src['foot_'+s].w.clone().invert()).multiply(src['ball_'+s].w));return o};
+const knee=(p,n)=>{const k=wp('calf_'+n),f=wp('foot_'+n),b=wp('ball_'+n),t=wp('thigh_'+n);return ` kolano-stopa ${Math.round((Math.atan2(k.x-f.x,k.z-f.z)-Math.atan2(b.x-f.x,b.z-f.z))*57.3)}° udo ${Math.round(Math.asin((t.y-k.y)/t.distanceTo(k))*57.3)}° kolano z ${k.z.toFixed(2)} y ${k.y.toFixed(2)} palce ${b.z.toFixed(2)}`};
 const POSES={
+ przysiad(p){const src=full('przysiad',p);B.pelvis.position.y-=.03*(1-p);up();let o=[];for(const s of['l','r']){const m=s==='l'?1:-1;const f=src['foot_'+s].p.clone();f.x=m*.165;o.push(reLeg(src,s,f,Q().setFromAxisAngle(V(0,1,0),m*.16).multiply(src['foot_'+s].w),V(m*.5,0,1)))}rep('przysiad',p,o);log.push(log.pop()+knee(p,'l'))},
+ bulgarski(p){const src=full('bulgarski',p);B.pelvis.position.y-=.115*(1-p);B.pelvis.position.z+=.03;up();const f=src.foot_l.p.clone();f.z+=.10;const o=[reLeg(src,'l',f,src.foot_l.w,V(.05,0,1)),reLeg(src,'r',src.foot_r.p.clone(),src.foot_r.w,V(0,-1,.3))];rep('bulgarski',p,o);log.push(log.pop()+knee(p,'l')+' tylne kolano y '+wp('calf_r').y.toFixed(2))},
+ rdl(p){const src=full('rdl',p);const e=1-p;const h=wp('thigh_l').add(wp('thigh_r')).multiplyScalar(.5),R=Q().setFromAxisAngle(V(1,0,0),.30*e);const pp=B.pelvis.position.clone().sub(h).applyQuaternion(R).add(h);pp.z-=.02*e;const w=R.clone().multiply(src.pelvis.w);B.pelvis.position.copy(pp);up();setW('pelvis',w);up();const o=[];
+  for(const s of['l','r']){o.push(reLeg(src,s,src['foot_'+s].p.clone(),src['foot_'+s].w,V(0,0,1)));B['uppertwist_'+s].quaternion.identity();up();const S=wp('upperarm_'+s),H=src['hand_'+s].p.clone();H.y=Math.min(H.y,S.y-.478);H.z=lin(H.z,.07,e);const pole=V(0,0,-1);o.push(limb('upperarm_'+s,'lowerarm_'+s,'hand_'+s,'shhalf_'+s,'elhalf_'+s,H,pole));hand(s,src['hand_'+s].w)}
+  rep('rdl',p,o);log.push(log.pop()+' dłoń '+wp('hand_l').toArray().map(v=>v.toFixed(2))+knee(p,'l'))},
+ podchwyt(p){const src=full('podchwyt',p);B.pelvis.position.y-=.014*(1-p)**3;up();rep('podchwyt',p,['l','r'].map(s=>reArm(src,s,src['hand_'+s].p.clone())))},
+ nachwyt(p){const src=full('nachwyt',p);B.pelvis.position.y-=.013*(1-p)**3;up();rep('nachwyt',p,['l','r'].map(s=>reArm(src,s,src['hand_'+s].p.clone())))},
+ triceps(p){const src=full('triceps',p);rep('triceps',p,['l','r'].map(s=>{const h=src['hand_'+s].p.clone();h.y+=.014*p*p;return reArm(src,s,h)}))},
+ uginanie(p){const src=full('uginanie',p),E=bl('uginanie',.9999);for(const s of['l','r'])for(const k of['lowertwist_','hand_'])B[k+s].quaternion.copy(E[k+s].q);up();rep('uginanie',p,[0])},
  pompki(p){const src=bl('pompki',.1+.9*p);useBody(src,.009*p,PB);fingers(PU);up();rep('pompki',p,arms(.275,.05,1.195,[.75,.5*(1-p)+.05,-.8]))},
  pompki_wyzej(p){const src=bl('pompki_wyzej',.12+.88*p);useBody(src,.008*p,WB);fingers(PU);up();rep('wyzej',p,arms(.275,.05,1.24,[.75,.4*(1-p)+.05,-.8]))},
  plank(p){const src=bl('pompki',.36+.012*p);useBody(src,0,PB);fingers(PU);up();const S=wp('upperarm_l');let o=[];
@@ -41,11 +54,11 @@ const POSES={
    o.push(limb('thigh_'+s,'calf_'+s,'foot_'+s,'hiphalf_'+s,'knhalf_'+s,a,V(0,.2,1)));setW('foot_'+s,rot.clone().multiply(PU['foot_'+s].w));setW('ball_'+s,PU['ball_'+s].w);
    const m=s==='l'?1:-1;B['clavicle_'+s].quaternion.copy(rest['clavicle_'+s]).multiply(Q().setFromAxisAngle(V(0,0,1),m*lin(.08,.2,e)));}up();
   o=o.concat(arms(.25,.05,HZ,[.45,.1,-1]));rep('pike',p,o)},
- wioslo2(p){const th=56*Math.PI/180;const u=V(0,Math.cos(th),Math.sin(th)),f=V(0,-Math.sin(th),Math.cos(th));const hip=V(0,.775,-.27);B.pelvis.position.copy(hip).addScaledVector(u,.035);up();setW('pelvis',basis(u,f));
+ wioslo2(p){const th=68*Math.PI/180;const u=V(0,Math.cos(th),Math.sin(th)),f=V(0,-Math.sin(th),Math.cos(th));const hip=V(0,.765,-.31);B.pelvis.position.copy(hip).addScaledVector(u,.035);up();setW('pelvis',basis(u,f));
   B.neck_01.quaternion.copy(rest.neck_01).multiply(Q().setFromAxisAngle(V(1,0,0),-.1));fingers(ML);up();let o=[];
   for(const s of['l','r']){const m=s==='l'?1:-1;o.push(limb('thigh_'+s,'calf_'+s,'foot_'+s,'hiphalf_'+s,'knhalf_'+s,SQ['foot_'+s].p,V(m*.12,.1,1)));setW('foot_'+s,SQ['foot_'+s].w);setW('ball_'+s,SQ['ball_'+s].w);
    B['clavicle_'+s].quaternion.copy(rest['clavicle_'+s]).multiply(Q().setFromAxisAngle(V(1,0,0),(.16-.34*p)));up();
-   const S=wp('upperarm_'+s),a=V(m*.15,S.y-.485,S.z+.02),z=V(m*.16,.86,.05);const t=a.lerp(z,p);
+   const S=wp('upperarm_'+s),a=V(m*.15,S.y-.485,S.z+.02),z=V(m*.16,.775,.06);const t=a.lerp(z,p);
    o.push(limb('upperarm_'+s,'lowerarm_'+s,'hand_'+s,'shhalf_'+s,'elhalf_'+s,t,V(m*.22,.35,-1)));B['lowertwist_'+s].quaternion.copy(ML['lowertwist_'+s].q);B['hand_'+s].quaternion.copy(ML['hand_'+s].q);up()}
   rep('wioslo2',p,o)}};
 /* ---------- korekta skóry: delta mush, zapisana jako przesunięcia w pozycji spoczynkowej ---------- */
@@ -72,7 +85,7 @@ const b64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i
 const cor={};
 const reset=()=>{for(const k in B){B[k].quaternion.copy(rest[k]);B[k].position.copy(rp[k])}for(const s of['l','r']){B['uppertwist_'+s].quaternion.identity()}up()};
 const N=17,out={},info={};const r=new T.WebGLRenderer({antialias:true});r.setSize(1200,760);document.body.append(r.domElement);scene.background=new T.Color(0x1cb5c9);scene.add(new T.HemisphereLight(0xffffff,0x446,2));const dl=new T.DirectionalLight(0xffffff,2);dl.position.set(2,4,3);scene.add(dl);mesh.material=new T.MeshStandardMaterial({color:0xf0f4f5,roughness:.6});scene.add(new T.GridHelper(4,20));
-const cam=new T.PerspectiveCamera(30,300/380,.1,30);r.autoClear=false;r.setScissorTest(true);let cell=0;r.setClearColor(0x1cb5c9);
+r.setSize(1200,760);const cam=new T.PerspectiveCamera(30,300/380,.1,30);r.autoClear=false;r.setScissorTest(true);let cell=0;r.setClearColor(0x1cb5c9);
 for(const n in POSES){const c={},pos=[],ph=[];const bx=new T.Box3();const prev={};
  for(let i=0;i<N;i++){reset();POSES[n](i/(N-1));up();for(const k in B){const q=B[k].quaternion;if(prev[k]&&prev[k].dot(q)<0)q.set(-q.x,-q.y,-q.z,-q.w);prev[k]=q.clone();(c[k]=c[k]||[]).push(...q.toArray().map(v=>+v.toFixed(4)))}pos.push(...B.pelvis.position.toArray().map(v=>+v.toFixed(4)));
   mesh.skeleton.update();const v=V();for(let j=0;j<mesh.geometry.attributes.position.count;j+=2){mesh.getVertexPosition(j,v);v.applyMatrix4(mesh.matrixWorld);bx.expandByPoint(v)}
