@@ -1,0 +1,19 @@
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME TestyEkranow-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER pl.tropik.testyekranow.xctrunner --macro-expansion TESTPRODUCTNAME TestyEkranow --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER pl.tropik.testyekranow --copy-value UIDeviceFamily /Users/runner/work/tropik/tropik/build/Build/Products/Debug-iphonesimulator/TestyEkranow-Runner.app/PlugIns/TestyEkranow.xctest/Info.plist --outdir /Users/runner/work/tropik/tropik/build/Build/Products/Debug-iphonesimulator/TestyEkranow-Runner.app -- /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+** TEST BUILD SUCCEEDED **
+** TEST EXECUTE FAILED **
+/Users/runner/work/tropik/tropik/TestyEkranow/Przejscie.swift:39: error: -[TestyEkranow.Przejscie testPozostaleEkrany] : XCTAssertTrue failed - Brak tekstu Przygotuj Progress
+/Users/runner/work/tropik/tropik/TestyEkranow/Przejscie.swift:39: error: -[TestyEkranow.Przejscie testSkupienieITikTok] : XCTAssertTrue failed - Brak tekstu Przygotuj Progress
+/Users/runner/work/tropik/tropik/TestyEkranow/Przejscie.swift:85: error: -[TestyEkranow.Przejscie testCalyTrening] : XCTAssertEqual failed: ("0") is not equal to ("10")
+Test Case '-[Testy.DaneTesty testKazdeCwiczenieZPlanuIstnieje]' passed (0.150 seconds).
+Test Case '-[Testy.DaneTesty testKopia]' passed (0.003 seconds).
+Test Case '-[Testy.DaneTesty testSkupienieZapisujeMinuty]' passed (0.002 seconds).
+Test Case '-[Testy.DaneTesty testStareDaneZostaja]' passed (0.003 seconds).
+Test Case '-[Testy.DaneTesty testTreningOdPoczatkuDoKonca]' passed (0.195 seconds).
+Test Case '-[Testy.DaneTesty testUszkodzonyPlikNieJestNadpisywany]' passed (0.001 seconds).
+Test Case '-[Testy.OpaskaTesty testDatyPoPolsku]' passed (0.022 seconds).
+Test Case '-[Testy.OpaskaTesty testKroki]' passed (0.002 seconds).
+Test Case '-[Testy.OpaskaTesty testLiczby]' passed (0.001 seconds).
+Test Case '-[Testy.OpaskaTesty testSenBezCzuwania]' passed (0.001 seconds).
+Test Case '-[TestyEkranow.Przejscie testCalyTrening]' failed (91.520 seconds).
+Test Case '-[TestyEkranow.Przejscie testPozostaleEkrany]' failed (16.962 seconds).
+Test Case '-[TestyEkranow.Przejscie testSkupienieITikTok]' failed (16.699 seconds).
