@@ -10,7 +10,7 @@ d = {"v": 2, "profile": {"done": True, "wake": "06:45", "start": str(dzis - D.ti
                   {"date": k(5), "type": "B", "sets": {"pike": [8, 8]}}, {"date": k(3), "type": "C", "sets": {"pompki": [14, 12]}}],
      "steps": {k(i): v for i, v in enumerate(kroki)}, "sleep": {k(i): {"h": v, "band": 1} for i, v in enumerate(sen)},
      "focusLog": {k(i): v for i, v in enumerate(nauka) if v}, "push": 1,
-     "band": {"at": time.mktime((2026, 12, 28, 15, 42, 0, 0, 0, 0)) * 1000}}
+     "band": {"at": time.mktime((2026, 12, 28, 15, 42, 0, 0, 0, 0)) * 1000, "steps": True, "sleep": True}}
 co = sys.argv[2:]
 if co[:1] == ["sesja"]:
     n = time.time() * 1000

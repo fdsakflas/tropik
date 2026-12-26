@@ -10,6 +10,11 @@ enum Store {
 
     static var exists: Bool { FileManager.default.fileExists(atPath: file.path) }
 
+    #if DEBUG
+    /// Pusty start dla testów ekranów.
+    static func clear() { try? FileManager.default.removeItem(at: folder) }
+    #endif
+
     static func write(_ json: String) -> Bool {
         guard isValid(json) else { return false }
         let fm = FileManager.default

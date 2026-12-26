@@ -91,12 +91,13 @@ struct DzisView: View {
 
     // MARK: sprawy raz na jakiś czas
 
+    /// Najwyżej jedna naraz, żeby ekran nie robił się listą zadań.
     private var sprawy: [(Arkusz, String, String, String)] {
         var l: [(Arkusz, String, String, String)] = []
         if dane.tydzienDoPodsumowania != nil { l.append((.niedziela, "Niedziela w 5 minut", "Podsumuj swój tydzień", "calendar")) }
         if let t = dane.kluczTestu { l.append((.test, Dane.nazwaTestu(t), "Sprawdź, ile Ci wychodzi", "stopwatch")) }
         if dane.moznaDodacNawyk { l.append((.nawyk, "Wybierz następny nawyk", "Jeśli obecne jeszcze nie idą, poczekaj", "plus")) }
-        return l
+        return Array(l.prefix(1))
     }
 
     @ViewBuilder private var drobne: some View {

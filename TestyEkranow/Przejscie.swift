@@ -1,0 +1,131 @@
+import XCTest
+
+/// Przechodzi przez aplikację tak, jak zrobi to nowa osoba, i zapisuje zrzuty.
+@MainActor
+final class Przejscie: XCTestCase {
+    private let app = XCUIApplication()
+    private let folder = URL(fileURLWithPath: "/tmp/progress-ekrany")
+
+    override func setUp() async throws {
+        continueAfterFailure = false
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        app.launchArguments = ["-AppleLanguages", "(pl)", "-AppleLocale", "pl_PL", "-czysto", "1", "-teraz", "2026-12-28T15:50"]
+        app.launch()
+    }
+
+    private func zrzut(_ n: String) {
+        Thread.sleep(forTimeInterval: 0.7)
+        try? app.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("u-\(n).png"))
+    }
+
+    private func dotknij(_ n: String, w plik: StaticString = #filePath, _ linia: UInt = #line) {
+        let b = app.buttons[n].firstMatch
+        XCTAssertTrue(b.waitForExistence(timeout: 8), "Brak przycisku \(n)", file: plik, line: linia)
+        b.tap()
+    }
+
+    /// Zgoda na powiadomienia pokazuje się poza aplikacją.
+    private func pozwol() {
+        let b = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons.element(boundBy: 1)
+        if b.waitForExistence(timeout: 4) { b.tap() }
+    }
+
+    private func jest(_ t: String, _ linia: UInt = #line) {
+        XCTAssertTrue(app.staticTexts[t].firstMatch.waitForExistence(timeout: 8), "Brak tekstu \(t)", line: linia)
+    }
+
+    private func start() {
+        dotknij("Zaczynamy")
+        jest("Przygotuj Progress")
+        dotknij("Gotowe")
+        jest("Nauka bez telefonu")
+    }
+
+    func testSkupienieITikTok() {
+        start()
+        dotknij("Zacznij 25 minut")
+        pozwol()
+        XCTAssertTrue(app.buttons["Skończ wcześniej"].waitForExistence(timeout: 8))
+        dotknij("Zwiń")
+        dotknij("Profil")
+        jest("Połączenia")
+        XCUIDevice.shared.system.open(URL(string: "tropik://pauza?app=tiktok")!)
+        jest("Teraz nauka")
+        zrzut("tiktok-nad-profilem")
+        dotknij("Wracam")
+        dotknij("Skończ wcześniej")
+        jest("Nauka bez telefonu")
+        XCUIDevice.shared.system.open(URL(string: "tropik://pauza?app=tiktok")!)
+        jest("Na pewno TikTok?")
+        zrzut("pauza")
+        dotknij("Jednak nie")
+    }
+
+    func testCalyTrening() {
+        start()
+        app.tabBars.buttons["Trening"].tap()
+        dotknij("Zacznij trening")
+        let bol = app.segmentedControls.firstMatch
+        XCTAssertTrue(bol.waitForExistence(timeout: 8))
+        bol.buttons["Nie"].tap()
+        zrzut("rozgrzewka")
+        dotknij("Rozgrzewka zrobiona")
+        dotknij("Więcej")
+        zrzut("menu")
+        app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.3)).tap()
+        var serie = 0
+        while serie < 20, app.buttons["Seria zrobiona"].waitForExistence(timeout: 5) {
+            app.buttons["Seria zrobiona"].tap()
+            serie += 1
+            if app.buttons["Dalej"].waitForExistence(timeout: 2) {
+                if serie == 1 { zrzut("przerwa") }
+                app.buttons["Dalej"].tap()
+            }
+        }
+        XCTAssertEqual(serie, 10)
+        jest("Trening A zrobiony")
+        zrzut("podsumowanie")
+        dotknij("Gotowe")
+        jest("Trening zaliczony")
+        app.tabBars.buttons["Postępy"].tap()
+        app.swipeUp()
+        zrzut("postepy-dol")
+        app.swipeUp(); app.swipeUp()
+        dotknij("Treningi, testy i niedziele")
+        jest("Ostatnie treningi")
+        zrzut("historia")
+    }
+
+    func testPozostaleEkrany() {
+        start()
+        app.swipeUp()
+        zrzut("dzis-dol")
+        app.swipeUp()
+        dotknij("Wszystkie nawyki")
+        jest("Jedzenie i woda")
+        zrzut("nawyki")
+        app.tabBars.buttons["Sen"].tap()
+        app.swipeUp()
+        zrzut("sen-dol")
+        dotknij("Więcej")
+        dotknij("Wpisz sen ręcznie")
+        jest("Ostatnia noc")
+        zrzut("sen-wpis")
+        dotknij("Zapisz")
+        jest("Wpisane ręcznie")
+        app.tabBars.buttons["Dziś"].tap()
+        app.navigationBars.buttons.firstMatch.tap()
+        app.swipeDown(); app.swipeDown()
+        dotknij("Profil")
+        jest("Połączenia")
+        app.swipeUp()
+        zrzut("profil-dol")
+        app.swipeDown()
+        for (wiersz, tytul) in [("Mi Band", "1. Mi Fitness"), ("TikTok w czasie nauki", "Dla rodzica"), ("Powiadomienia na opasce", "Wybierz Powiadomienia i połączenia, potem Powiadomienia aplikacji.")] {
+            app.buttons.containing(.staticText, identifier: wiersz).firstMatch.tap()
+            jest(tytul)
+            zrzut("pomoc-\(wiersz.prefix(6))")
+            app.navigationBars.buttons.firstMatch.tap()
+        }
+    }
+}

@@ -66,8 +66,10 @@ struct Pokaz: View {
     @State private var slowo = ""
 
     var body: some View {
-        PostacView(cwiczenie: c, butelki: dane.brakHantli, widok: widok, slowo: $slowo)
-            .overlay(alignment: .bottom) { Text(slowo).font(.headline).foregroundStyle(.limonka).padding(.bottom, 6).accessibilityHidden(true) }
+        VStack(spacing: 4) {
+            PostacView(cwiczenie: c, butelki: dane.brakHantli, widok: widok, slowo: $slowo)
+            Text(slowo.isEmpty ? " " : slowo).font(.headline).foregroundStyle(.limonka).accessibilityHidden(true)
+        }
     }
 }
 
@@ -75,10 +77,14 @@ struct OpisCwiczenia: View {
     @Environment(Dane.self) private var dane
     let c: Cwiczenie, trudniej: Bool
 
+    private var zamiennik: String {
+        ["wioslo", "triceps"].contains(c.id) ? " Zamiast hantla weź dużą butelkę z wodą." : " Zamiast hantli weź butelki z wodą."
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(c.name).font(.title.bold()).fixedSize(horizontal: false, vertical: true)
-            Text((trudniej ? c.harder : c.tip) + (c.weights && dane.brakHantli ? c.id == "wioslo" ? " Zamiast hantla weź plecak z książkami." : " Zamiast hantli weź butelki z wodą." : ""))
+            Text((trudniej ? c.harder : c.tip) + (c.weights && dane.brakHantli ? zamiennik : ""))
                 .foregroundStyle(trudniej ? .primary : .secondary).fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

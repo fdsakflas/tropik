@@ -170,8 +170,8 @@ struct TestView: View {
         NavigationStack {
             Form {
                 Section {
-                    pole("Pompki, powtórzenia", "pompki")
-                    pole("Plank przodem, sekundy", "front")
+                    pole("Pompki", "pompki")
+                    pole("Plank, sekundy", "front")
                     if !dane.brakDrazka {
                         pole("Zwis, sekundy", "zwis")
                         pole("Pełne podciągnięcia", "podc")

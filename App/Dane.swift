@@ -13,6 +13,9 @@ final class Dane {
     @ObservationIgnored private var podpisPlanu = ""
 
     init() {
+        #if DEBUG
+        if UserDefaults.standard.string(forKey: "czysto") != nil { Store.clear() }
+        #endif
         let text = Store.read()
         zapisDziala = text != nil || !Store.exists
         raw = text.flatMap { (try? JSONSerialization.jsonObject(with: Data($0.utf8))) as? [String: Any] } ?? [:]

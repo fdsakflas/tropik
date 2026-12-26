@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [natywna]
-    paths: [App/**, Testy/**, narzedzia/dane.py, project.yml, .github/workflows/ekrany.yml]
+    paths: [App/**, Testy/**, TestyEkranow/**, narzedzia/dane.py, project.yml, .github/workflows/ekrany.yml]
 permissions:
   contents: write
 jobs:
@@ -31,12 +31,17 @@ jobs:
           buduj() {
             xcodebuild -project Tropik.xcodeproj -scheme Tropik -configuration Debug -destination "$2" -derivedDataPath build \
               CODE_SIGNING_ALLOWED=NO ARCHS=arm64 "$1" 2>&1 \
-              | grep -E "error:|BUILD|TEST|Test Case.*(passed|failed)" | sort -u | tee -a ekrany/kompilacja.txt
+              | grep -E "error:|warning: .*(nil|unused|main actor)|BUILD|TEST|Test Case.*(passed|failed)" | sort -u | tee -a ekrany/kompilacja.txt
           }
           buduj build-for-testing 'generic/platform=iOS Simulator'
           wait $START || true
-          buduj test-without-building "id=$ID"
+          buduj test-without-building "id=$ID" || BLAD=1
+          cp /tmp/progress-ekrany/*.png ekrany/ 2>/dev/null || true
+          exit ${BLAD:-0}
       - name: Zrzuty
+        if: always()
+        env:
+          WSZYSTKIE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: |
           ID=$(cat /tmp/id); APP=pl.tropik.trening
           xcrun simctl bootstatus "$ID"
@@ -63,9 +68,9 @@ jobs:
           zdjecie 10-start "" -ekran dzis -start 1
           zdjecie 11-pierwsze nowe
           for a in profil male test nawyk; do zdjecie 12-$a "" -ekran dzis -arkusz $a; done
-          for c in $(python3 -c "import json;print(*[e['id'] for e in json.load(open('App/Postac/cwiczenia.json'))['exercises']])"); do CZEKAJ=3 zdjecie p-$c "" -ekran trening -podglad $c; done
+          if [ -n "$WSZYSTKIE" ]; then for c in $(python3 -c "import json;print(*[e['id'] for e in json.load(open('App/Postac/cwiczenia.json'))['exercises']])"); do CZEKAJ=3 zdjecie p-$c "" -ekran trening -podglad $c; done; fi
           cp ~/Library/Logs/DiagnosticReports/Tropik*.ips ekrany/ 2>/dev/null || true
-          sips -Z 1000 ekrany/p-*.png >/dev/null
+          if [ -n "$WSZYSTKIE" ]; then sips -Z 1000 ekrany/p-*.png >/dev/null; fi
       - name: Zapis na gałęzi projekt-ekrany
         if: always()
         run: |

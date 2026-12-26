@@ -38,7 +38,7 @@ targets:
           - CFBundleURLName: pl.tropik.trening
             CFBundleURLSchemes: [tropik]
     scheme:
-      testTargets: [Testy]
+      testTargets: [Testy, TestyEkranow]
   Testy:
     type: bundle.unit-test
     platform: iOS
@@ -48,3 +48,12 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: pl.tropik.testy
+  TestyEkranow:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TestyEkranow]
+    dependencies: [{target: Tropik}]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: pl.tropik.testyekranow
