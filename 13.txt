@@ -1,0 +1,158 @@
+2 [201,437] Skróty
+48 [71,159] Plan dnia
+75 [201,214] Pora dnia
+43 [48,210] Zegar
+48 [202,201] Pora dnia
+48 [202,221] „8:00 rano, w dni robocze”
+9 [355,211] Więcej informacji
+9 [355,211] Więcej informacji
+75 [201,289] Alarm
+43 [49,285] Alarm
+48 [202,276] Alarm
+48 [202,296] „Gdy wyłączam alarm”
+9 [355,286] Więcej informacji
+9 [355,286] Więcej informacji
+75 [201,364] Sen
+43 [49,361] Pora Spać
+48 [202,351] Sen
+48 [202,371] „Gdy włączam tryb Wyciszanie”
+9 [355,361] Więcej informacji
+9 [355,361] Więcej informacji
+48 [74,424] Położenie
+75 [201,479] Przybycie
+43 [49,475] Postać Idąca W Stronę Punktu Przybycia
+48 [202,466] Przybycie
+48 [202,486] „Gdy przybywam na siłownię”
+9 [355,476] Więcej informacji
+9 [355,476] Więcej informacji
+75 [201,554] Opuszczenie
+43 [49,550] Postać Idąca Od Punktu Wyjścia
+48 [202,541] Opuszczenie
+48 [202,561] „Gdy wychodzę z pracy”
+9 [355,551] Więcej informacji
+9 [355,551] Więcej informacji
+48 [90,614] Komunikacja
+75 [201,669] E‑mail
+43 [49,666] Pobierz Pocztę
+48 [202,656] E‑mail
+48 [202,676] „Gdy dostaję e‑mail od Ani”
+9 [355,666] Więcej informacji
+9 [355,666] Więcej informacji
+75 [201,744] Wiadomość
+43 [49,740] Wiadomość
+48 [202,731] Wiadomość
+48 [202,751] „Gdy dostaję wiadomość od mamy”
+9 [355,741] Więcej informacji
+9 [355,741] Więcej informacji
+48 [73,804] Łączność
+75 [201,859] Tryb Samolot
+43 [50,855] Tryb Samolot
+48 [202,846] Tryb Samolot
+48 [202,866] „Gdy włączono tryb Samolot”
+9 [355,856] Więcej informacji
+9 [355,856] Więcej informacji
+75 [201,934] Wi‑Fi
+43 [48,930] Wi‑Fi
+48 [202,921] Wi‑Fi
+48 [202,941] „Gdy to urządzenie łączy się z siecią domową”
+9 [355,931] Więcej informacji
+9 [355,931] Więcej informacji
+75 [201,1009] Bluetooth
+43 [48,1005] Symbol Bluetooth
+48 [202,1016] „Gdy to urządzenie łączy się z AirPods”
+48 [202,996] Bluetooth
+9 [355,1006] Więcej informacji
+9 [355,1006] Więcej informacji
+75 [201,1084] Klawiatura
+48 [130,145] „Gdy klawiatura zostaje podłączona”
+48 [130,147] Klawiatura
+43 [0,0] Klawiatura
+9 [13,150] Więcej informacji
+75 [201,1199] Aplikacja
+48 [130,145] „Gdy otwarto lub zamknięto aplikację Pogoda”
+48 [130,147] Aplikacja
+43 [0,0] Strzałka W Górę I W Przód Na Wypełnionym Prostokącie Aplikacji
+9 [13,150] Więcej informacji
+75 [201,1275] Portfel
+48 [130,145] „Gdy stukam w kartę w Portfelu”
+48 [130,147] Portfel
+43 [0,0] Portfel
+9 [13,150] Więcej informacji
+75 [201,1351] Trening
+48 [130,145] „Gdy rozpoczynam trening”
+48 [130,147] Trening
+43 [0,0] Bieganie
+9 [13,150] Więcej informacji
+75 [201,1427] Zrzut ekranu
+48 [130,145] „Gdy zrzut ekranu zostanie zachowany”
+48 [130,147] Zrzut ekranu
+43 [0,0] Zrzut Ekranu
+9 [13,150] Więcej informacji
+75 [201,1503] Powiadomienie
+48 [130,145] „Gdy otrzymam powiadomienie z aplikacji News”
+48 [130,147] Powiadomienie
+43 [0,0] Dzwonek Z Plakietką Powiadomienia, Wypełniony
+9 [13,150] Więcej informacji
+75 [201,1619] Tryb Niskie zużycie energii
+48 [130,145] „Gdy wyłączono tryb Niskie zużycie energii”
+48 [130,147] Tryb Niskie zużycie energii
+43 [0,0] Bateria Naładowana W Jednej Czwartej
+9 [13,150] Więcej informacji
+75 [201,1735] Nie prze­szkadzać
+48 [130,145] „Gdy włączono lub wyłączono Nie prze­szkadzać”
+48 [130,147] Nie prze­szkadzać
+43 [0,0] Nie Przeszkadzać
+9 [13,150] Więcej informacji
+75 [201,1851] Rozpoznawanie dźwięku
+48 [130,145] „Gdy moje urządzenie rozpoznaje dźwięk dzwonka do drzwi”
+48 [130,147] Rozpoznawanie dźwięku
+43 [0,0] Ucho Z Plakietką Fali Dźwiękowej
+9 [13,150] Więcej informacji
+1 [384,474] Pasek przewijania pionowego, 3 strony = 0%
+1 [201,918] Pasek przewijania poziomego, 1 strona = 0%
+45 [174,102] Szukaj = Automatyzacja, ￼
+43 [42,101] Szukaj
+1 [133,102] Automatyzacja
+9 [303,101] Wymaż tekst
+9 [360,102] Anuluj
+1 [201,568] Predykcje wpisywania
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [24,624] Q
+20 [63,624] W
+20 [103,624] E
+20 [142,624] R
+20 [182,624] T
+20 [221,624] Y
+20 [261,624] U
+20 [300,624] I
+20 [340,624] O
+20 [379,624] P
+20 [43,678] A
+20 [83,678] S
+20 [122,678] D
+20 [162,678] F
+20 [202,678] G
+20 [241,678] H
+20 [280,678] J
+20 [320,678] K
+20 [359,678] L
+9 [30,732] shift
+20 [83,732] Z
+20 [122,732] X
+20 [162,732] C
+20 [202,732] V
+20 [241,732] B
+20 [280,732] N
+20 [320,732] M
+20 [373,732] usuń
+20 [53,786] cyfry
+20 [201,786] odstęp
+9 [350,786] szukaj
+9 [42,840] Emoji
+9 [359,839] Dyktuj
+9 [359,839] Dyktuj
