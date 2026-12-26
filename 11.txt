@@ -1,0 +1,6 @@
+up
+wait 1
+xy 201 562
+wait 1
+xy 327 166
+wait 2
