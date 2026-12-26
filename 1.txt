@@ -1,0 +1,30 @@
+    t =    70.85s         Find the Application 'com.apple.shortcuts'
+    t =    71.18s     Wait for com.apple.shortcuts to idle
+    t =    74.80s Waiting 3.0s for Keyboard (First Match) to exist
+    t =    75.84s     Checking `Expect predicate `existsNoRetry == 1` for object Keyboard (First Match)`
+    t =    75.84s         Checking existence of `Keyboard (First Match)`
+    t =    75.96s Type 'Find Health' into Application 'com.apple.shortcuts'
+    t =    75.96s     Wait for com.apple.shortcuts to idle
+    t =    75.97s     Find the Application 'com.apple.shortcuts'
+    t =    76.04s     Check for interrupting elements affecting "Skróty" Application
+    t =    76.11s     Synthesize event
+    t =    76.12s         Get number of matches for: Elements containing elements matching predicate 'hasKeyboardFocus == 1'
+    t =    76.57s     Wait for com.apple.shortcuts to idle
+    t =    78.61s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (201.0, 825.0)
+    t =    78.61s     Wait for com.apple.shortcuts to idle
+    t =    78.62s     Find the Application 'com.apple.shortcuts'
+    t =    78.68s     Check for interrupting elements affecting "Skróty" Application
+    t =    78.74s     Synthesize event
+    t =    78.75s         Find the Application 'com.apple.shortcuts'
+    t =    78.80s         Find the Application 'com.apple.shortcuts'
+    t =    78.86s         Find the Application 'com.apple.shortcuts'
+    t =    79.20s     Wait for com.apple.shortcuts to idle
+    t =    81.24s Tap Application 'com.apple.shortcuts'[0.00, 0.00] -> (180.0, 220.0)
+    t =    81.24s     Wait for com.apple.shortcuts to idle
+    t =    81.25s     Find the Application 'com.apple.shortcuts'
+    t =    81.30s     Check for interrupting elements affecting "Skróty" Application
+    t =    81.37s     Synthesize event
+    t =    81.37s         Find the Application 'com.apple.shortcuts'
+    t =    81.42s         Find the Application 'com.apple.shortcuts'
+    t =    81.48s         Find the Application 'com.apple.shortcuts'
+    t =    81.83s     Wait for com.apple.shortcuts to idle
