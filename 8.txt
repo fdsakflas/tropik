@@ -1,0 +1,12 @@
+xy 100 482
+wait 2
+tap Pozwól na dostęp
+wait 3
+xy 328 701
+wait 1
+xy 201 786
+wait 2
+xy 200 519
+wait 1
+xy 201 747
+wait 3
