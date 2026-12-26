@@ -29,16 +29,6 @@ enum Reminders {
             await add(prefix + id, title, item["body"] as? String ?? "",
                       UNCalendarNotificationTrigger(dateMatching: when, repeats: true))
         }
-        await addExpiry()
-    }
-
-    /// Dzień przed końcem ważności podpisu przypomina o odświeżeniu w AltStore.
-    private static func addExpiry() async {
-        guard let end = Status.expires else { return }
-        let left = end.timeIntervalSinceNow - 86_400
-        guard left > 60 else { return }
-        await add(prefix + "waznosc", "Odśwież aplikację Progress", "Jutro aplikacja wygaśnie. Otwórz AltStore przy włączonym komputerze.",
-                  UNTimeIntervalNotificationTrigger(timeInterval: left, repeats: false))
     }
 
     /// Koniec przerwy między seriami albo skupienia. sec = 0 odwołuje.
