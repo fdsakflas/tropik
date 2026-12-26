@@ -24,8 +24,9 @@ jobs:
           ID=$(xcrun simctl list devices available -j | python3 -c "
           import json,re,sys
           d=json.load(sys.stdin)['devices']
-          r=sorted((k for k in d if 'iOS' in k and any('iPhone' in x['name'] for x in d[k])),key=lambda k:[int(p) for p in re.findall(r'\d+',k.split('iOS-')[1])[:2]])[-1]
-          print(next(x['udid'] for x in d[r] if 'iPhone' in x['name']));print(r,file=sys.stderr)")
+          r=sorted((k for k in d if re.search(r'iOS-\d+-\d+$',k) and d[k]),key=lambda k:[int(p) for p in re.findall(r'\d+',k)])[-1]
+          x=[x for x in d[r] if re.match(r'iPhone \d+( Pro)?$',x['name'])]
+          print(r,[y['name'] for y in d[r]],file=sys.stderr);print(x[0]['udid'])")
           APP=pl.tropik.trening
           mkdir ekrany
           xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID"
