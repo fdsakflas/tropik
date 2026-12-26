@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: [.github/workflows/ekrany.yml]
 permissions:
-  contents: read
+  contents: write
 jobs:
   ekrany:
     runs-on: xcode-27
@@ -56,3 +56,10 @@ jobs:
         with:
           name: ekrany
           path: ekrany
+      - name: Zapis na gałęzi gotowe-ekrany
+        if: always()
+        run: |
+          mkdir wynik && cp -R ekrany wynik/ && cd wynik
+          git init -q -b gotowe-ekrany && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Zrzuty, budowa ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gotowe-ekrany

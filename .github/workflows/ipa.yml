@@ -5,7 +5,7 @@ on:
     paths: [App/**, www/**, project.yml, .github/workflows/ipa.yml]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   ipa:
     runs-on: xcode-27
@@ -32,3 +32,9 @@ jobs:
           name: Tropik
           path: Tropik.ipa
           if-no-files-found: error
+      - name: Zapis na gałęzi gotowe-ipa
+        run: |
+          mkdir wynik && cp -R Tropik.ipa wynik/ && cd wynik
+          git init -q -b gotowe-ipa && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Tropik.ipa, budowa ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gotowe-ipa
