@@ -112,7 +112,7 @@ struct SesjaView: View {
                     let calosc = s.koniec.timeIntervalSince(s.start), zostalo = max(0, s.koniec.timeIntervalSince(t.date))
                     VStack(spacing: 0) {
                         HStack {
-                            Button("Zwiń", systemImage: "chevron.down") { dismiss() }.labelStyle(.iconOnly).font(.title3).frame(width: 32, height: 32).buttonStyle(.glass).buttonBorderShape(.circle)
+                            Button { dismiss() } label: { Label("Zwiń", systemImage: "chevron.down").labelStyle(.iconOnly).font(.title3).frame(width: 30, height: 30) }.buttonStyle(.glass).buttonBorderShape(.circle)
                             Spacer()
                         }
                         Spacer()

@@ -72,6 +72,6 @@ extension ShapeStyle where Self == Color {
 extension View {
     /// Czytelny podtytuł pod dużym tytułem ekranu.
     func podtytul(_ t: String) -> some View {
-        toolbar { ToolbarItem(placement: .largeSubtitle) { Text(t).font(.subheadline).foregroundStyle(.secondary) } }
+        toolbar { ToolbarItem(placement: .largeSubtitle) { Text(t).font(.subheadline).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading) } }
     }
 }
