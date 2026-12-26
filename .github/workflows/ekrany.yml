@@ -26,7 +26,7 @@ jobs:
           xcrun simctl spawn "$ID" defaults write -g AppleLocale pl_PL
           xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" >/dev/null) &
           START=$!
-          brew install xcodegen >/dev/null && xcodegen generate
+          for p in 1 2 3; do brew install xcodegen >/dev/null && break; sleep 5; done; xcodegen generate
           set -o pipefail
           buduj() {
             xcodebuild -project Tropik.xcodeproj -scheme Tropik -configuration Debug -destination "$2" -derivedDataPath build \
