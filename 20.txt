@@ -1,0 +1,16 @@
+2 [201,437] Skróty
+9 [38,84] Biblioteka
+9 [337,84] Wybierz
+48 [150,140] Wszystkie skróty
+75 [106,228] Zapisz sen z opaski, 2 czynności
+9 [106,228] Odtwarzaj, Zapisz sen z opaski
+43 [46,200] Dwa Prostokąty Aplikacji Ułożone W Perspektywie, Wypełnione
+9 [165,201] Odtwarzaj
+48 [76,248] Zapisz sen z opaski
+1 [384,464] Pasek przewijania pionowego, 1 strona = 0%
+1 [201,856] Pasek przewijania poziomego, 1 strona = 0%
+1 [384,464] Pasek przewijania pionowego, 1 strona = 0%
+1 [201,856] Pasek przewijania poziomego, 1 strona = 0%
+9 [201,806] Nowy skrót
+24 [201,437] Pasek narzędzi
+24 [201,437] Pasek narzędzi
