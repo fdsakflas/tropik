@@ -16,13 +16,13 @@ struct SenView: View {
                     LabeledContent("Do łóżka", value: godzina(dane.lozko))
                 }
                 Section {
-                    WyborGodziny("Pobudka", $dane.pobudka)
+                    if !dane.budzikWlaczony { WyborGodziny("Pobudka", $dane.pobudka) }
                     Toggle("Budzik", isOn: Binding { dane.budzikWlaczony } set: { v in Task { await budzik(v) } })
                     if dane.budzikWlaczony {
-                        WyborDni(dni: Binding { dane.budzikDni } set: { v in dane.zmien("alarm") { $0["d"] = v } })
+                        NavigationLink { BudzikView() } label: { LabeledContent("Godziny i dzwonki", value: dane.najblizszyBudzik ?? "wybierz dni") }
                     }
                 } header: { Text("Rano") } footer: {
-                    Text(dane.budzikWlaczony ? "Zadzwoni też przy wyciszonym telefonie. Na początku zostaw drugi budzik w Zegarze, dopóki nie sprawdzisz, że ten działa." : "Od pobudki liczy się pora snu.")
+                    Text(dane.budzikBlad ? "iPhone nie przyjął wszystkich alarmów. Sprawdź w Ustawieniach, czy Progress może ustawiać alarmy, i zostaw budzik w Zegarze." : dane.budzikWlaczony ? "Zadzwoni też przy wyciszonym telefonie. Na początku zostaw drugi budzik w Zegarze, dopóki nie sprawdzisz, że ten działa." : "Od pobudki liczy się pora snu.")
                 }
             }
             .grafit()
@@ -58,6 +58,7 @@ struct SenView: View {
         if on {
             await Alarms.ask()
             guard Alarms.state == "ok" else { brakZgody = true; return }
+            await Reminders.ask()
         }
         var a = dane.budzik
         a["on"] = on
@@ -85,7 +86,7 @@ struct WpisSnuView: View {
                 ToolbarItem(placement: .cancellationAction) { Button("Zamknij", systemImage: "xmark") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) { Button("Zapisz", systemImage: "checkmark") { dane.wpiszSen(lozko: lozko, pobudka: pobudka); dismiss() } }
             }
-            .onAppear { (lozko, pobudka) = (dane.lozko, dane.pobudka) }
+            .onAppear { (lozko, pobudka) = (dane.lozko, dane.pobudka(dnia: Dane.dzienTygodnia(dane.dzis))) }
         }
         .presentationDetents([.medium])
     }

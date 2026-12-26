@@ -108,6 +108,55 @@ final class DaneTesty: XCTestCase {
         XCTAssertEqual(Dane().kroki, 5000)
     }
 
+    /// Dzisiejszy dzień tygodnia z pobudką za chwilę lub przed chwilą.
+    private func zBudzikiem(za minuty: Int) throws -> Dane {
+        let d = try dane(stare()), m = d.minutaTeraz + minuty
+        try XCTSkipIf(m < 0 || m > 1400, "Zbyt blisko północy")
+        d.zmien("alarm") { $0 = ["on": true, "d": Array(0..<7), "n": 3, "gap": 5] }
+        for x in 0..<7 { d.ustawPobudke(600, dnia: x) }
+        d.ustawPobudke(m, dnia: Dane.dzienTygodnia(d.dzis))
+        return d
+    }
+
+    func testBudzikMaInneGodzinyIDzwonki() throws {
+        let d = try dane(stare())
+        d.zmien("alarm") { $0 = ["on": true, "d": [1, 2, 3]] }
+        for (x, m) in [(1, 390), (2, 430), (3, 430)] { d.ustawPobudke(m, dnia: x) }
+        XCTAssertEqual(d.seria(dnia: 1), [390, 393, 396])
+        XCTAssertEqual(Set(d.dzwonki), [Dzwonek(minuta: 390, dni: [1]), Dzwonek(minuta: 393, dni: [1]), Dzwonek(minuta: 396, dni: [1]),
+                                        Dzwonek(minuta: 430, dni: [2, 3]), Dzwonek(minuta: 433, dni: [2, 3]), Dzwonek(minuta: 436, dni: [2, 3])])
+        XCTAssertEqual(d.lozko(przed: 2) - d.lozko(przed: 1), 40)
+        d.ustawPobudke(1439, dnia: 1)
+        XCTAssertTrue(d.dzwonki.contains(Dzwonek(minuta: 2, dni: [2])))
+    }
+
+    func testPrzytrzymanieOdwolujeTylkoDzisiejszaSerie() throws {
+        let d = try zBudzikiem(za: -2), dow = Dane.dzienTygodnia(d.dzis), s = d.seria(dnia: dow)
+        XCTAssertTrue(d.budzikCzeka)
+        d.wylaczPobudke()
+        XCTAssertFalse(d.budzikCzeka)
+        XCTAssertTrue(d.dzwonki.contains(Dzwonek(minuta: s[0], dni: [dow])))
+        for m in s.dropFirst() {
+            XCTAssertFalse(d.dzwonki.contains { $0.minuta == m && $0.dni.contains(dow) })
+            XCTAssertTrue(d.dzwonki.contains(Dzwonek(minuta: m, data: Dane.cofnij(d.dzis, -7))))
+        }
+        XCTAssertTrue(d.dzwonki.contains { $0.minuta == 600 && $0.dni.count == 6 })
+    }
+
+    func testBudzikPrzedCzasemNieCzeka() throws {
+        XCTAssertFalse(try zBudzikiem(za: 10).budzikCzeka)
+        XCTAssertFalse(try zBudzikiem(za: -30).budzikCzeka)
+    }
+
+    func testPowiadomieniaMieszczaSieWLimicie() throws {
+        let d = try zBudzikiem(za: 10)
+        d.ileDzwonkow = 5
+        for k in ["nauka", "water", "train", "night", "review", "passa"] { d.zmienPrzypomnienie(k) { $0["on"] = true } }
+        XCTAssertLessThanOrEqual(d.powiadomienia.count, 60)
+        XCTAssertTrue(d.powiadomienia.contains { $0["id"] as? String == "passa" })
+        XCTAssertEqual(Set(d.powiadomienia.compactMap { $0["id"] as? String }).count, d.powiadomienia.count)
+    }
+
     func testKopia() throws {
         let d = try dane(stare()), kopia = d.tekst
         XCTAssertFalse(d.wczytaj("cokolwiek"))

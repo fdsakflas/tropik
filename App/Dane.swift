@@ -10,7 +10,10 @@ final class Dane {
     /// Krótka wiadomość na górze ekranu, na przykład o nowej odznace.
     var wiadomosc: String?
     @ObservationIgnored let przesuniecie: TimeInterval
+    /// iPhone nie przyjął wszystkich alarmów.
+    private(set) var budzikBlad = false
     @ObservationIgnored private var podpisPlanu = ""
+    @ObservationIgnored private var ustawianie: Task<Void, Never>?
 
     init() {
         #if DEBUG
@@ -188,16 +191,13 @@ final class Dane {
         Task { await Reminders.timer(["id": "skupienie", "sec": 0]) }
     }
 
-    // MARK: przypomnienia i budzik
-
-    var budzik: [String: Any] { ["on": false, "t": "06:45", "d": [1, 2, 3, 4, 5]].merging(slownik("alarm")) { $1 } }
-    var budzikWlaczony: Bool { (budzik["on"] as? NSNumber)?.boolValue ?? false }
-    var budzikDni: [Int] { budzik["d"] as? [Int] ?? [] }
+    // MARK: przypomnienia
 
     func przypomnienie(_ k: String) -> [String: Any] {
         let domyslne: [String: [String: Any]] = [
             "water": ["on": false, "t": ["15:30", "17:30", "19:30"]], "train": ["on": false, "t": "17:00", "d": [1, 3, 5]],
             "night": ["on": false], "review": ["on": false, "t": "18:00"], "nauka": ["on": false],
+            "passa": ["on": false, "t": "19:00", "text": ""],
         ]
         return (domyslne[k] ?? [:]).merging(slownik("rem")[k] as? [String: Any] ?? [:]) { $1 }
     }
@@ -206,6 +206,7 @@ final class Dane {
         zmiana(&p)
         zmien("rem") { $0[k] = p }
     }
+    var godzinaPassy: Int { Self.minuty(przypomnienie("passa")["t"] as? String ?? "19:00") }
     func wlaczone(_ k: String) -> Bool { (przypomnienie(k)["on"] as? NSNumber)?.boolValue ?? false }
     var wlasnePrzypomnienia: [[String: Any]] { slownik("rem")["own"] as? [[String: Any]] ?? [] }
 
@@ -223,22 +224,35 @@ final class Dane {
         if wlaczone("train") {
             for d in dniTreningowe { dodaj("trening\(d)", "Dziś trening", "Rozgrzewka zajmie 5 minut, reszta pójdzie sama.", godzinaTreningu, d + 1) }
         }
-        if wlaczone("night") { dodaj("telefon", "Odłóż telefon na noc", "Do łóżka o \(godzina(lozko)). Podłącz telefon poza pokojem.", lozko - 60) }
+        if wlaczone("night") {
+            for d in 0..<7 {
+                let l = lozko(przed: d), m = (l + 1380) % 1440
+                dodaj("telefon\(d)", "Odłóż telefon na noc", "Do łóżka o \(godzina(l)). Podłącz telefon poza pokojem.", m, (m >= 720 ? d + 6 : d) % 7 + 1)
+            }
+        }
+        if wlaczone("passa") { dodaj("passa", "Czas na passę", "5 minut na TikToka. Stuknij, wiadomość jest gotowa.", godzinaPassy) }
+        if budzikNaOpasce {
+            for z in dzwonki where z.data == nil {
+                for d in z.dni.sorted() { dodaj("pobudka\(z.minuta)-\(d)", "Pobudka", "Wyłącz budzik w Progress.", z.minuta, d + 1); o[o.count - 1]["cicho"] = true }
+            }
+        }
         if wlaczone("review") { dodaj("niedziela", "Niedziela w 5 minut", "Trzy krótkie pytania o Twój tydzień.", Self.minuty(przypomnienie("review")["t"] as? String ?? "18:00"), 1) }
         for x in wlasnePrzypomnienia { dodaj("wlasne-\(x["id"] ?? "")", x["n"] as? String ?? "", "", Self.minuty(x["t"] as? String ?? "18:00")) }
-        return Array(o.prefix(40))
+        return Array(o.prefix(60))
     }
 
     func odswiezPlan(zawsze: Bool = false) {
         guard gotowe else { return }
-        let l = powiadomienia, dni = budzikDni, m = pobudka
-        let podpis = "\(l) \(budzikWlaczony) \(dni) \(m)"
+        let l = powiadomienia, alarmy = dzwonki
+        let podpis = "\(l) \(alarmy.map(\.klucz))"
         guard zawsze || podpis != podpisPlanu else { return }
         podpisPlanu = podpis
-        let alarm: [String: Any]? = budzikWlaczony && !dni.isEmpty ? ["h": m / 60, "m": m % 60, "days": dni.map { $0 + 1 }] : nil
-        Task {
+        // Jedna zmiana naraz, żeby ten sam alarm nie ustawił się dwa razy.
+        let poprzednie = ustawianie
+        ustawianie = Task {
+            await poprzednie?.value
             await Reminders.replace(with: l)
-            await Alarms.set(alarm)
+            budzikBlad = await !Alarms.ustaw(alarmy)
         }
     }
 }

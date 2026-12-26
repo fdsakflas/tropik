@@ -37,7 +37,6 @@ extension Dane {
         let base = v.isEmpty ? 7 : v.reduce(0, +) / Double(v.count)
         return min(9, max(8, ((base + 0.25 * Double(tygodnieOdStartu)) * 4).rounded() / 4))
     }
-    var lozko: Int { ((pobudka - Int((celSnu * 60).rounded()) - 15) % 1440 + 1440) % 1440 }
 
     func wpiszSen(lozko: Int, pobudka: Int) {
         var m = pobudka - lozko
@@ -180,6 +179,7 @@ extension Dane {
         default: wpis(id, zrobiony ? nil : 1)
         }
     }
+    func zaliczPasse() { if stan("passa", dzis) != .zrobiony { wpis("passa", 1) } }
     func przelaczMala(_ id: String) { wpis(id, stan(id, dzis) == .maly ? nil : "m") }
     /// Nawyki, w których dziś można jeszcze zrobić małą wersję.
     var maleWersje: [Nawyk] {
@@ -223,6 +223,9 @@ extension Dane {
         if dzisTrening {
             l.append(Punkt(id: "tren", tytul: "Trening \(trenowalDzis ? sesje.last?["type"] as? String ?? "" : szkic?.typ ?? nastepnyTrening)", opis: "Około 25 minut w domu", minuta: godzinaTreningu, ikona: "figure.strengthtraining.functional", zrobione: trenowalDzis))
         }
+        if wlaczone("passa") {
+            l.append(Punkt(id: "passa", tytul: "Czas na passę", opis: "5 minut na TikToka", minuta: godzinaPassy, ikona: "flame", zrobione: stan("passa", dzis) == .zrobiony))
+        }
         l.append(Punkt(id: "wiecz", tytul: "Plecak i ubranie na jutro", opis: "10 minut", minuta: bed - 90, ikona: "backpack", zrobione: stan("wiecz", dzis) != .pusty))
         l.append(Punkt(id: "tel", tytul: "Telefon poza pokojem", opis: "Na ładowarkę do rana", minuta: bed - 60, ikona: "iphone.slash", zrobione: stan("tel", dzis) != .pusty))
         l.append(Punkt(id: "sen", tytul: "Sen", opis: "Cel \(czasSnu(celSnu))", minuta: bed, ikona: "moon", zrobione: false))
@@ -232,7 +235,7 @@ extension Dane {
     var nastepny: Punkt? {
         let m = minutaTeraz, wieczor = (lozko < 720 ? lozko + 1440 : lozko) - 90
         return plan.first { p in
-            guard !p.zrobione, p.id != "sen" else { return false }
+            guard !p.zrobione, p.id != "sen", p.id != "passa" else { return false }
             return p.id == "nauka" || p.id == "tren" ? m < wieczor : p.minuta + 90 > m
         }
     }

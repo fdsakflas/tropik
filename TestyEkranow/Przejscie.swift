@@ -110,6 +110,36 @@ final class Przejscie: XCTestCase {
         zrzut("historia")
     }
 
+    func testBudzikIPassa() {
+        app.terminate()
+        app.launchArguments += ["-pobudka", "1"]
+        app.launch()
+        dotknij("Zaczynamy")
+        let guzik = app.buttons["Wyłącz budzik"].firstMatch
+        XCTAssertTrue(guzik.waitForExistence(timeout: 8))
+        guzik.press(forDuration: 2)
+        XCTAssertTrue(guzik.exists)
+        zrzut("pobudka")
+        guzik.press(forDuration: 6)
+        jest("Dzień dobry")
+        app.tabBars.buttons["Dziś"].tap()
+        dotknij("Profil")
+        let w = app.buttons["Czas na passę"].firstMatch
+        for _ in 0..<5 where !w.exists || !w.isHittable { app.swipeUp(velocity: .slow) }
+        w.tap()
+        XCTAssertTrue(app.buttons["Otwórz TikToka na 5 minut"].waitForExistence(timeout: 8))
+        zrzut("passa")
+        app.navigationBars.buttons.firstMatch.tap()
+        dotknij("Gotowe")
+        app.tabBars.buttons["Sen"].tap()
+        app.switches["Budzik"].firstMatch.switches.firstMatch.tap()
+        pozwol()
+        pozwol()
+        dotknij("Godziny i dzwonki")
+        jest("Godziny")
+        zrzut("budzik")
+    }
+
     func testPozostaleEkrany() {
         start()
         app.swipeUp()

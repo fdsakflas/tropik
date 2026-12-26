@@ -27,7 +27,7 @@ enum Reminders {
             var when = DateComponents(hour: hour, minute: minute)
             when.weekday = item["wd"] as? Int
             await add(prefix + id, title, item["body"] as? String ?? "",
-                      UNCalendarNotificationTrigger(dateMatching: when, repeats: true))
+                      UNCalendarNotificationTrigger(dateMatching: when, repeats: true), cicho: item["cicho"] != nil)
         }
     }
 
@@ -41,11 +41,11 @@ enum Reminders {
                   UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(sec), repeats: false))
     }
 
-    private static func add(_ id: String, _ title: String, _ text: String, _ trigger: UNNotificationTrigger) async {
+    private static func add(_ id: String, _ title: String, _ text: String, _ trigger: UNNotificationTrigger, cicho: Bool = false) async {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = text
-        content.sound = .default
+        content.sound = cicho ? nil : .default
         try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }
 }

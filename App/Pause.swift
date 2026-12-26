@@ -8,6 +8,9 @@ final class Przerwanie {
     static let wspolne = Przerwanie()
     var nauka = false
     var pauza: Pause.App?
+    /// Budzik dzwoni albo zaraz zadzwoni znowu.
+    var pobudka = false
+    var passa = false
 
     static let kluczUzycia = "zatrzymanie-kiedy"
     static var trwaNauka: Bool {

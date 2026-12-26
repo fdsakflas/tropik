@@ -32,6 +32,7 @@ struct ProfilView: View {
                     przypomnienie("Nauka", "nauka")
                     przypomnienie("Trening", "train")
                     przypomnienie("Odłóż telefon, \(godzina(dane.lozko - 60))", "night")
+                    NavigationLink("Czas na passę") { PassaView() }
                     przypomnienie("Woda, 3 razy dziennie", "water")
                     przypomnienie("Podsumowanie w niedzielę", "review")
                     ForEach(dane.wlasnePrzypomnienia.compactMap { $0["id"] as? String }, id: \.self) { id in

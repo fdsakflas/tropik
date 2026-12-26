@@ -22,8 +22,18 @@ extension View {
 
     func grafit() -> some View { scrollContentBackground(.hidden).background(Color.tlo) }
 
+    /// Przycisk zamknięcia dla ekranu, który bywa też podstroną.
+    func zamykany() -> some View { modifier(Zamykany()) }
+
     /// Wygląd formularzy i arkuszy z listą.
     func arkusz(_ tytul: String) -> some View { navigationTitle(tytul).navigationBarTitleDisplayMode(.inline) }
+}
+
+private struct Zamykany: ViewModifier {
+    @Environment(\.dismiss) private var dismiss
+    func body(content: Content) -> some View {
+        content.toolbar { ToolbarItem(placement: .cancellationAction) { Button("Zamknij", systemImage: "xmark") { dismiss() } } }
+    }
 }
 
 /// Główny limonkowy przycisk na całą szerokość.

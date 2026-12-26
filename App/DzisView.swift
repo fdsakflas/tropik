@@ -158,7 +158,7 @@ struct DzisView: View {
             Image(systemName: p.ikona).foregroundStyle(p.zrobione ? .secondary : Color.limonka).frame(width: 26)
             Text(p.tytul).foregroundStyle(p.zrobione ? .secondary : .primary)
             Spacer(minLength: 0)
-            if p.id != "sen" { Ptaszek(on: p.zrobione, nazwa: p.tytul) { p.id == "tren" ? trening() : dane.przelacz(p.id) } }
+            if p.id != "sen" { Ptaszek(on: p.zrobione, nazwa: p.tytul) { p.id == "tren" ? trening() : p.id == "passa" ? (Przerwanie.wspolne.passa = true) : dane.przelacz(p.id) } }
         }
         .padding(.vertical, 2)
     }
