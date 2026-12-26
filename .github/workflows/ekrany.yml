@@ -9,11 +9,11 @@ permissions:
 jobs:
   zrzuty:
     runs-on: xcode-27
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Kompilacja i testy
-        timeout-minutes: 14
+        timeout-minutes: 20
         run: |
           mkdir ekrany
           ID=$(xcrun simctl list devices available -j | python3 -c "
@@ -22,22 +22,19 @@ jobs:
           r=sorted((k for k in d if re.search(r'iOS-\d+-\d+$',k) and d[k]),key=lambda k:[int(p) for p in re.findall(r'\d+',k)])[-1]
           print([x for x in d[r] if re.match(r'iPhone \d+( Pro)?$',x['name'])][0]['udid'])")
           echo "$ID" > /tmp/id
-          (xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" >/dev/null
-          xcrun simctl spawn "$ID" defaults write -g AppleICUForce24HourTime -bool true
-          xcrun simctl spawn "$ID" defaults write -g AppleLocale pl_PL
-          xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" >/dev/null) &
-          START=$!
           for p in 1 2 3; do brew install xcodegen >/dev/null && break; sleep 5; done; xcodegen generate
           set -o pipefail
           buduj() {
             xcodebuild -project Tropik.xcodeproj -scheme Tropik -configuration Debug -destination "$2" -derivedDataPath build \
               CODE_SIGNING_ALLOWED=NO ARCHS=arm64 "$1" ${3:-} 2>&1 \
-              | grep -v builtin- | grep -E "error:|warning: .*(nil|unused|main actor)|BUILD|TEST|Test Case.*(passed|failed)" | sort -u | tee -a ekrany/kompilacja.txt
+              | grep --line-buffered -v builtin- | grep --line-buffered -E "error:|warning: .*(nil|unused|main actor)|BUILD|TEST|Test Case.*(passed|failed)" | tee -a ekrany/kompilacja.txt
           }
           buduj build-for-testing 'generic/platform=iOS Simulator'
-          for i in $(seq 40); do kill -0 $START 2>/dev/null || break; sleep 3; done
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" >/dev/null
+          xcrun simctl spawn "$ID" defaults write -g AppleICUForce24HourTime -bool true
+          xcrun simctl spawn "$ID" defaults write -g AppleLocale pl_PL
+          xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" >/dev/null
           buduj test-without-building "id=$ID" || BLAD=1
-          cp /tmp/progress-ekrany/* ekrany/ 2>/dev/null || true
           exit ${BLAD:-0}
       - name: Zrzuty
         if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[zrzuty]'))
@@ -76,6 +73,7 @@ jobs:
         if: always()
         run: |
           G=projekt-ekrany-wynik
+          cp /tmp/progress-ekrany/* ekrany/ 2>/dev/null || true
           mkdir wynik && cp -R ekrany/. wynik/ && cd wynik
           git init -q -b "$G" && git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Budowa ${{ github.run_number }}"
