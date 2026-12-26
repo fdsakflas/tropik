@@ -14,7 +14,10 @@ final class Dane {
 
     init() {
         #if DEBUG
-        if UserDefaults.standard.string(forKey: "czysto") != nil { Store.clear() }
+        if UserDefaults.standard.string(forKey: "czysto") != nil {
+            Store.clear()
+            UserDefaults.standard.removeObject(forKey: "przygotowanie-pokazane")
+        }
         #endif
         let text = Store.read()
         zapisDziala = text != nil || !Store.exists

@@ -31,7 +31,7 @@ jobs:
           buduj() {
             xcodebuild -project Tropik.xcodeproj -scheme Tropik -configuration Debug -destination "$2" -derivedDataPath build \
               CODE_SIGNING_ALLOWED=NO ARCHS=arm64 "$1" 2>&1 \
-              | grep -E "error:|warning: .*(nil|unused|main actor)|BUILD|TEST|Test Case.*(passed|failed)" | sort -u | tee -a ekrany/kompilacja.txt
+              | grep -v builtin- | grep -E "error:|warning: .*(nil|unused|main actor)|BUILD|TEST|Test Case.*(passed|failed)" | sort -u | tee -a ekrany/kompilacja.txt
           }
           buduj build-for-testing 'generic/platform=iOS Simulator'
           wait $START || true
@@ -39,7 +39,7 @@ jobs:
           cp /tmp/progress-ekrany/*.png ekrany/ 2>/dev/null || true
           exit ${BLAD:-0}
       - name: Zrzuty
-        if: always()
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[zrzuty]'))
         env:
           WSZYSTKIE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: |

@@ -72,7 +72,7 @@ final class Przejscie: XCTestCase {
         dotknij("Rozgrzewka zrobiona")
         dotknij("Więcej")
         zrzut("menu")
-        app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.3)).tap()
+        app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.5)).tap()
         var serie = 0
         while serie < 20, app.buttons["Seria zrobiona"].waitForExistence(timeout: 5) {
             app.buttons["Seria zrobiona"].tap()
