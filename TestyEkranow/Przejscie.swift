@@ -38,10 +38,11 @@ final class Przejscie: XCTestCase {
         b.tap()
     }
 
-    /// Zgoda na powiadomienia pokazuje się poza aplikacją.
+    /// Zgoda pokazuje się poza aplikacją, a kolejność przycisków bywa różna.
     private func pozwol() {
-        let b = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons.element(boundBy: 1)
-        if b.waitForExistence(timeout: 4) { b.tap() }
+        let l = NSPredicate(format: "label IN %@", ["Pozwól", "Pozwalaj", "Zezwól", "Zezwalaj", "Allow", "OK"])
+        let b = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons.matching(l).firstMatch
+        if b.waitForExistence(timeout: 6) { b.tap() } else { zrzut("zgoda") }
     }
 
     private func jest(_ t: String, _ linia: UInt = #line) {
@@ -135,7 +136,11 @@ final class Przejscie: XCTestCase {
         app.switches["Budzik"].firstMatch.switches.firstMatch.tap()
         pozwol()
         pozwol()
-        dotknij("Godziny i dzwonki")
+        let g = app.buttons.containing(.staticText, identifier: "Godziny i dzwonki").firstMatch
+        XCTAssertTrue(g.waitForExistence(timeout: 8))
+        Thread.sleep(forTimeInterval: 2)
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "iPhone nie przyjął")).firstMatch.exists)
+        g.tap()
         jest("Godziny")
         zrzut("budzik")
     }
