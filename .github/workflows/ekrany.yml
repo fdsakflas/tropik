@@ -48,8 +48,7 @@ jobs:
           xcrun simctl terminate "$ID" $APP
           mv "$DANE/trening.json" "$DANE/dane.json"
           xcrun simctl launch "$ID" $APP; sleep 15
-          xcrun simctl openurl "$ID" "tropik://pauza?app=tiktok"; sleep 6
-          xcrun simctl io "$ID" screenshot ekrany/3-pauza.png
+          xcrun simctl io "$ID" screenshot ekrany/3-w-toku.png
           cat "$DANE/dane.json" | head -c 600
           xcrun simctl spawn "$ID" log show --last 3m --style compact --predicate 'process == "Tropik" AND messageType >= 16' | tail -40 || true
       - uses: actions/upload-artifact@v4
