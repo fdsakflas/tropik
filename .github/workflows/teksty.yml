@@ -1,0 +1,37 @@
+name: Polskie nazwy ze Skrótów
+on:
+  push:
+    branches: [teksty-skrotow]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: xcode-27
+    timeout-minutes: 8
+    steps:
+      - run: |
+          cat > a.py <<'P'
+          import plistlib,glob,os,re,subprocess
+          rs=glob.glob('/Library/Developer/CoreSimulator/Volumes/iOS_*/Library/Developer/CoreSimulator/Profiles/Runtimes/*.simruntime/Contents/Resources/RuntimeRoot')
+          print(rs); r=sorted(rs)[-1]
+          pat=re.compile(r'health sample|is opened|run immediately|run after confirm|start date|end date|is in the last|^source$|^sleep$|^steps$|^value$|^type$|^add filter$|^app$|automation|date format|is today|^asleep|^in bed$|^awake$|^core$|^deep$|^rem$|new shortcut|add action|^duration$|^all$|^days?$|select variable|^clear variable',re.I)
+          dirs=[]
+          for d in ('System/Library/PrivateFrameworks/ActionKit.framework','System/Library/PrivateFrameworks/WorkflowKit.framework','System/Library/PrivateFrameworks/WorkflowUI.framework','System/Library/PrivateFrameworks/WorkflowEditor.framework','System/Library/PrivateFrameworks/ContentKit.framework','System/Library/PrivateFrameworks/HealthUI.framework','System/Library/Frameworks/HealthKit.framework','Applications/Shortcuts.app','System/Library/PrivateFrameworks/VoiceShortcuts.framework'):
+            dirs.append(os.path.join(r,d))
+          for x in dirs:
+            for f in glob.glob(x+'/**/*.loctable',recursive=True):
+              try: t=plistlib.load(open(f,'rb'))
+              except Exception as e: print(f,e); continue
+              en=t.get('en') or {}; pl=t.get('pl') or {}
+              for k,v in pl.items():
+                e=en.get(k,k)
+                if isinstance(e,str) and isinstance(v,str) and len(e)<90 and (pat.search(e) or pat.search(k)): print(os.path.basename(x),os.path.basename(f),'|',k[:80],'|',e,'|',v)
+            for f in glob.glob(x+'/**/pl.lproj/*.strings',recursive=True):
+              try: t=plistlib.load(open(f,'rb'))
+              except Exception: continue
+              for k,v in t.items():
+                if isinstance(v,str) and pat.search(k): print(os.path.basename(x),os.path.basename(f),'|',k[:80],'|',v)
+          print(os.listdir(r+'/Applications'))
+          P
+          mkdir w; python3 a.py > w/out.txt 2>&1; cd w; git init -q -b gotowe-teksty; git add -A; git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm t
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gotowe-teksty
