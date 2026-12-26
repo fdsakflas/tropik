@@ -1,0 +1,67 @@
+2 [201,437] Skróty
+9 [133,-2140] Błonnik
+9 [133,79] Minuty ćwiczeń
+9 [133,121] Minuty stania
+9 [133,163] Minuty uważności
+9 [133,205] Minuty W ruchu
+9 [133,247] Moc w biegu
+9 [133,289] Molibden
+9 [133,331] Mycie rąk
+9 [133,373] Mycie zębów
+9 [133,425] Natężona obj. wydechowa, 1. sek.
+9 [133,477] Natężona poj. życiowa
+9 [133,519] Niacyna
+9 [133,561] Nietrzymanie moczu
+9 [133,603] Nieżyt
+9 [133,645] NikeFuel
+9 [133,687] Nocne poty
+9 [133,729] Normalizacja
+9 [133,771] Nudności
+9 [133,813] Obwód talii
+9 [133,855] Omdlenia
+9 [133,907] Oparcie dwunożne (czas)
+9 [133,959] Oscylacja pionowa
+1 [240,327] Pasek przewijania pionowego, 15 stron = 41%
+1 [160,517] Pasek przewijania poziomego, 1 strona = 0%
+1 [240,327] Pasek przewijania pionowego, 15 stron = 41%
+1 [160,517] Pasek przewijania poziomego, 1 strona = 0%
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [24,624] q
+20 [63,624] w
+20 [103,624] e
+20 [142,624] r
+20 [182,624] t
+20 [221,624] y
+20 [261,624] u
+20 [300,624] i
+20 [340,624] o
+20 [379,624] p
+20 [43,678] a
+20 [83,678] s
+20 [122,678] d
+20 [162,678] f
+20 [202,678] g
+20 [241,678] h
+20 [280,678] j
+20 [320,678] k
+20 [359,678] l
+9 [30,732] shift
+20 [83,732] z
+20 [122,732] x
+20 [162,732] c
+20 [202,732] v
+20 [241,732] b
+20 [280,732] n
+20 [320,732] m
+20 [373,732] usuń
+20 [53,786] cyfry
+20 [201,786] odstęp
+9 [350,786] return
+9 [42,840] Emoji
+9 [359,839] Dyktuj
+9 [359,839] Dyktuj
