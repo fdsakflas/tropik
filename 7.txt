@@ -1,0 +1,65 @@
+2 [201,437] Skróty
+9 [133,-3491] Błonnik
+9 [133,118] Poziom dźwięku z otoczenia
+9 [133,180] Poziom dźwięku ze słuchawek
+9 [133,232] Poziom tlenu we krwi
+9 [133,294] Przyspieszone, gwałtowne lub kołaczące bicie serca
+9 [133,356] Ruchy (pływanie)
+9 [133,398] Ryboflawina
+9 [133,440] Selen
+9 [133,482] Sen
+9 [133,524] Skurcze brzucha
+9 [133,566] Sód
+9 [133,608] Spożycie alkoholu
+9 [133,650] Sprawność kardio
+9 [133,692] Stabilność chodu
+9 [133,734] Stosowanie inhalatora
+9 [133,776] Sucha skóra
+9 [133,818] Suchość pochwy
+9 [133,870] Szczytowy przepływ wydechowy
+9 [133,922] Szybkość biegu
+9 [133,964] Szybkość chodu
+1 [240,326] Pasek przewijania pionowego, 15 stron = 61%
+1 [160,516] Pasek przewijania poziomego, 1 strona = 0%
+1 [240,326] Pasek przewijania pionowego, 15 stron = 61%
+1 [160,516] Pasek przewijania poziomego, 1 strona = 0%
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [24,624] q
+20 [63,624] w
+20 [103,624] e
+20 [142,624] r
+20 [182,624] t
+20 [221,624] y
+20 [261,624] u
+20 [300,624] i
+20 [340,624] o
+20 [379,624] p
+20 [43,678] a
+20 [83,678] s
+20 [122,678] d
+20 [162,678] f
+20 [202,678] g
+20 [241,678] h
+20 [280,678] j
+20 [320,678] k
+20 [359,678] l
+9 [30,732] shift
+20 [83,732] z
+20 [122,732] x
+20 [162,732] c
+20 [202,732] v
+20 [241,732] b
+20 [280,732] n
+20 [320,732] m
+20 [373,732] usuń
+20 [53,786] cyfry
+20 [201,786] odstęp
+9 [350,786] return
+9 [42,840] Emoji
+9 [359,839] Dyktuj
+9 [359,839] Dyktuj
