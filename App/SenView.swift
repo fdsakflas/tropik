@@ -5,6 +5,7 @@ struct SenView: View {
     @Environment(\.openURL) private var openURL
     @State private var wpis = false
     @State private var brakZgody = false
+    @State private var bladZgody: String?
 
     var body: some View {
         @Bindable var dane = dane
@@ -32,10 +33,10 @@ struct SenView: View {
                 ToolbarItem { Menu("Więcej", systemImage: "ellipsis") { Button("Wpisz sen ręcznie", systemImage: "pencil") { wpis = true } } }
             }
             .sheet(isPresented: $wpis) { WpisSnuView().environment(dane) }
-            .alert("Alarmy są wyłączone", isPresented: $brakZgody) {
+            .alert(bladZgody == nil ? "Alarmy są wyłączone" : "iPhone nie pozwolił na alarmy", isPresented: $brakZgody) {
                 Button("Otwórz Ustawienia") { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }
                 Button("Anuluj", role: .cancel) {}
-            } message: { Text("Pozwól Progress ustawiać alarmy, a potem włącz budzik jeszcze raz.") }
+            } message: { Text(bladZgody ?? "Pozwól Progress ustawiać alarmy, a potem włącz budzik jeszcze raz.") }
         }
     }
 
@@ -56,7 +57,7 @@ struct SenView: View {
 
     private func budzik(_ on: Bool) async {
         if on {
-            await Alarms.ask()
+            bladZgody = await Alarms.ask()
             guard Alarms.state == "ok" else { brakZgody = true; return }
             await Reminders.ask()
         }

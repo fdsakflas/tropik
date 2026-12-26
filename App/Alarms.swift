@@ -31,7 +31,10 @@ enum Alarms {
         default: return "no"
         }
     }
-    static func ask() async { _ = try? await AlarmManager.shared.requestAuthorization() }
+    /// Pyta o zgodę. Zwraca opis błędu, gdy iPhone w ogóle nie pokazał pytania.
+    static func ask() async -> String? {
+        do { _ = try await AlarmManager.shared.requestAuthorization(); return nil } catch { return "\(error)" }
+    }
 
     private static var wszystkie: [Alarm] { (try? AlarmManager.shared.alarms) ?? [] }
     static var dzwoni: Bool { wszystkie.contains { $0.state == .alerting } }
