@@ -6,7 +6,7 @@ import HealthKit
   func go() async -> String {
     let h = HKHealthStore(), st = HKQuantityType(.stepCount), sl = HKCategoryType(.sleepAnalysis)
     do {
-      try await h.requestAuthorization(toShare: [st, sl], read: [])
+      try await h.requestAuthorization(toShare: [st, sl], read: [st, sl])
       let c = Calendar.current, day = c.startOfDay(for: Date())
       func at(_ d: Int, _ hh: Int, _ m: Int) -> Date { c.date(byAdding: .minute, value: d*1440+hh*60+m, to: day)! }
       var o: [HKSample] = []

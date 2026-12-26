@@ -6,7 +6,8 @@ targets:
     type: application
     platform: iOS
     sources: [Dane]
-    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: pl.tropik.dane, INFOPLIST_KEY_CFBundleDisplayName: Opaska Test, INFOPLIST_KEY_NSHealthShareUsageDescription: Test, INFOPLIST_KEY_NSHealthUpdateUsageDescription: Test, CODE_SIGN_ENTITLEMENTS: Dane/d.entitlements, INFOPLIST_KEY_UILaunchScreen_Generation: YES}}
+    info: {path: Dane/Info.plist, properties: {CFBundleDisplayName: Opaska Test, UILaunchScreen: {}, NSHealthShareUsageDescription: Dane do proby skrotu, NSHealthUpdateUsageDescription: Dane do proby skrotu}}
+    settings: {base: {PRODUCT_BUNDLE_IDENTIFIER: pl.tropik.dane, GENERATE_INFOPLIST_FILE: NO, INFOPLIST_FILE: Dane/Info.plist, CODE_SIGN_ENTITLEMENTS: Dane/d.entitlements}}
   Kierowca:
     type: bundle.ui-testing
     platform: iOS
