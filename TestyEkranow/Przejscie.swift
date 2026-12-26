@@ -139,11 +139,12 @@ final class Przejscie: XCTestCase {
         let g = app.buttons.containing(.staticText, identifier: "Godziny i dzwonki").firstMatch
         XCTAssertTrue(g.waitForExistence(timeout: 8))
         Thread.sleep(forTimeInterval: 2)
-        g.tap()
-        jest("Godziny")
+        zrzut("sen-budzik")
         if #unavailable(iOS 27) {
             XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'nie przyjął'")).firstMatch.exists)
         }
+        g.tap()
+        jest("Godziny")
         zrzut("budzik")
         app.swipeUp()
         zrzut("budzik-dol")
