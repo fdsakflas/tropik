@@ -37,7 +37,7 @@ enum Reminders {
         guard let end = Status.expires else { return }
         let left = end.timeIntervalSinceNow - 86_400
         guard left > 60 else { return }
-        await add(prefix + "waznosc", "Odśwież Tropika", "Jutro aplikacja wygaśnie. Otwórz AltStore przy włączonym komputerze.",
+        await add(prefix + "waznosc", "Odśwież aplikację Progress", "Jutro aplikacja wygaśnie. Otwórz AltStore przy włączonym komputerze.",
                   UNTimeIntervalNotificationTrigger(timeInterval: left, repeats: false))
     }
 
@@ -47,7 +47,7 @@ enum Reminders {
         let id = "licznik-" + name
         center.removePendingNotificationRequests(withIdentifiers: [id])
         guard let sec = body["sec"] as? Int, sec > 0, await state() == "ok" else { return }
-        await add(id, body["title"] as? String ?? "Tropik", body["body"] as? String ?? "",
+        await add(id, body["title"] as? String ?? "Progress", body["body"] as? String ?? "",
                   UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(sec), repeats: false))
     }
 

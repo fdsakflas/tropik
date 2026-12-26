@@ -13,7 +13,7 @@ struct TropikApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack(alignment: .bottom) {
-                Color(red: 0.039, green: 0.184, blue: 0.290).ignoresSafeArea()
+                Color(red: 0.047, green: 0.051, blue: 0.059).ignoresSafeArea()
                 WebScreen(model: web).ignoresSafeArea()
                 if web.showsBar {
                     GlassBar(web: web)

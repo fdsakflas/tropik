@@ -1,4 +1,4 @@
-# Tropik
+# Progress
 
 Domowy trening, nawyki, kroki, przypomnienia i alarm w jednej aplikacji na iPhone'a.
 

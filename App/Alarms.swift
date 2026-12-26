@@ -55,7 +55,7 @@ enum Alarms {
                                             secondaryButton: nil, secondaryButtonBehavior: nil)
         }
         let attributes = AlarmAttributes<WakeAlarm>(presentation: AlarmPresentation(alert: alert), metadata: WakeAlarm(),
-                                                    tintColor: Color(red: 1, green: 0.42, blue: 0.17))
+                                                    tintColor: Color(red: 0.776, green: 0.949, blue: 0.235))
         let weekdays = picked.filter { (1...7).contains($0) }.map { days[$0 - 1] }
         let schedule = Alarm.Schedule.relative(.init(time: .init(hour: hour, minute: minute), repeats: .weekly(weekdays)))
         let configuration = AlarmManager.AlarmConfiguration<WakeAlarm>(schedule: schedule, attributes: attributes)

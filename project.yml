@@ -27,7 +27,7 @@ targets:
     info:
       path: Info.plist
       properties:
-        CFBundleDisplayName: Tropik
+        CFBundleDisplayName: Progress
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: pl
@@ -36,8 +36,8 @@ targets:
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIUserInterfaceStyle: Dark
-        NSMotionUsageDescription: Tropik pokazuje, ile kroków dziś zrobiłeś.
-        NSAlarmKitUsageDescription: Tropik ustawia alarm na pobudkę o wybranej godzinie.
+        NSMotionUsageDescription: Progress pokazuje, ile kroków dziś zrobiłeś.
+        NSAlarmKitUsageDescription: Progress ustawia alarm na pobudkę o wybranej godzinie.
         CFBundleURLTypes:
           - CFBundleURLName: pl.tropik.trening
             CFBundleURLSchemes: [tropik]

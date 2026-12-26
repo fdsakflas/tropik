@@ -23,7 +23,7 @@ enum Pause {
 
 struct PauseNeeded: AppIntent {
     static let title: LocalizedStringResource = "Czy zrobić pauzę"
-    static let description = IntentDescription("Zwraca Prawdę, jeśli przed otwarciem aplikacji Tropik ma pokazać pauzę.")
+    static let description = IntentDescription("Zwraca Prawdę, jeśli przed otwarciem aplikacji Progress ma pokazać pauzę.")
 
     func perform() async throws -> some IntentResult & ReturnsValue<Bool> {
         .result(value: Pause.isNeeded)
