@@ -1,0 +1,4 @@
+home
+wait 1
+activate com.apple.shortcuts
+wait 3
