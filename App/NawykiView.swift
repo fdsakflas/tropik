@@ -129,7 +129,10 @@ struct MaleWersjeView: View {
 struct NiedzielaView: View {
     @Environment(Dane.self) private var dane
     @Environment(\.dismiss) private var dismiss
-    @State private var klucz = "", a = "", b = "", c = ""
+    @State private var klucz = ""
+    @State private var a = ""
+    @State private var b = ""
+    @State private var c = ""
 
     var body: some View {
         NavigationStack {
