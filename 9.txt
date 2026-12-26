@@ -1,0 +1,8 @@
+xy 180 769
+wait 1
+type sen z opaski
+wait 3
+xy 180 220
+wait 3
+tap Data początkowa
+wait 1
