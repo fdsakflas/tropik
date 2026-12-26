@@ -141,6 +141,9 @@ final class Przejscie: XCTestCase {
         Thread.sleep(forTimeInterval: 2)
         g.tap()
         jest("Godziny")
+        if #unavailable(iOS 27) {
+            XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'nie przyjął'")).firstMatch.exists)
+        }
         zrzut("budzik")
         app.swipeUp()
         zrzut("budzik-dol")

@@ -8,7 +8,8 @@ permissions:
   contents: write
 jobs:
   zrzuty:
-    runs-on: xcode-27
+    # Symulator iOS 27 nie pyta o zgodę na alarmy, więc [ios26] sprawdza je na starszym.
+    runs-on: ${{ contains(github.event.head_commit.message, '[ios26]') && 'macos-26' || 'xcode-27' }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -16,12 +17,14 @@ jobs:
         timeout-minutes: 30
         env:
           TYLKO: ${{ contains(github.event.head_commit.message, '[budzik]') && '-only-testing:TestyEkranow/Przejscie/testBudzikIPassa' || '' }}
+          SYSTEM: ${{ contains(github.event.head_commit.message, '[ios26]') && '26' || '' }}
         run: |
           mkdir ekrany
+          xcodebuild -version; xcrun simctl list runtimes
           ID=$(xcrun simctl list devices available -j | python3 -c "
-          import json,re,sys
+          import json,os,re,sys
           d=json.load(sys.stdin)['devices']
-          r=sorted((k for k in d if re.search(r'iOS-\d+-\d+$',k) and d[k]),key=lambda k:[int(p) for p in re.findall(r'\d+',k)])[-1]
+          r=sorted((k for k in d if re.search(r'iOS-'+(os.environ['SYSTEM'] or r'\d+')+r'-\d+$',k) and d[k]),key=lambda k:[int(p) for p in re.findall(r'\d+',k)])[-1]
           print([x for x in d[r] if re.match(r'iPhone \d+( Pro)?$',x['name'])][0]['udid'])")
           echo "$ID" > /tmp/id
           for p in 1 2 3; do brew install xcodegen >/dev/null && break; sleep 5; done; xcodegen generate
