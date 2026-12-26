@@ -1,0 +1,3 @@
+** TEST BUILD SUCCEEDED **
+Test Case '-[TestyEkranow.Przejscie testBudzikIPassa]' passed (117.319 seconds).
+** TEST EXECUTE SUCCEEDED **
