@@ -1,0 +1,14 @@
+xy 72 401
+wait 1
+xy 265 506
+wait 2
+up
+wait 1
+xy 201 614
+wait 1
+xy 327 166
+wait 1
+xy 350 786
+wait 1
+xy 338 819
+wait 7
