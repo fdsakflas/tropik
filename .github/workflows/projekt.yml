@@ -1,0 +1,58 @@
+name: Projekt nowych ekranów
+on:
+  push:
+    branches: [natywna]
+    paths: [Nowa/**, .github/workflows/projekt.yml]
+permissions:
+  contents: write
+jobs:
+  zrzuty:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kompilacja na symulator
+        run: |
+          mkdir ekrany
+          ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,re,sys
+          d=json.load(sys.stdin)['devices']
+          r=sorted((k for k in d if re.search(r'iOS-\d+-\d+$',k) and d[k]),key=lambda k:[int(p) for p in re.findall(r'\d+',k)])[-1]
+          print([x for x in d[r] if re.match(r'iPhone \d+( Pro)?$',x['name'])][0]['udid'])")
+          echo "$ID" > /tmp/id; xcrun simctl boot "$ID"
+          brew install xcodegen >/dev/null && cd Nowa && xcodegen generate -s projekt.yml
+          set -o pipefail
+          xcodebuild -project Nowa.xcodeproj -scheme Nowa -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath ../build CODE_SIGNING_ALLOWED=NO ARCHS=arm64 build 2>&1 \
+            | tee /tmp/log | grep -E "error:|BUILD" | sort -u | tee ../ekrany/kompilacja.txt
+      - name: Zrzuty
+        run: |
+          ID=$(cat /tmp/id); APP=pl.tropik.trening
+          xcrun simctl bootstatus "$ID"
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/Nowa.app
+          DANE="$(xcrun simctl get_app_container "$ID" $APP data)/Library/Application Support/Tropik"; mkdir -p "$DANE"
+          zdjecie() { # nazwa, sesja albo -, argumenty
+            n=$1; s=$2; shift 2
+            xcrun simctl terminate "$ID" $APP 2>/dev/null || true
+            if [ "$s" = - ]; then python3 Nowa/dane.py "$DANE/dane.json"; else python3 Nowa/dane.py "$DANE/dane.json" x; fi
+            xcrun simctl status_bar "$ID" override --time 15:50 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+            xcrun simctl launch "$ID" $APP -AppleLanguages "(pl)" -AppleLocale pl_PL -teraz 2026-12-28T15:50 "$@"
+            sleep ${CZEKAJ:-6}; xcrun simctl io "$ID" screenshot "ekrany/$n.png"
+          }
+          CZEKAJ=20 zdjecie 0-rozgrzewka - -ekran dzis
+          zdjecie 1-dzis - -ekran dzis
+          zdjecie 2-skupienie - -ekran skupienie
+          zdjecie 3-sesja x -ekran skupienie -sesja 1
+          zdjecie 4-tiktok x -ekran skupienie -sesja 1 -przerwanie 1
+          zdjecie 5-sen - -ekran sen
+          zdjecie 6-trening - -ekran trening
+          zdjecie 7-cwiczenie - -ekran trening -cwiczenie 1
+          zdjecie 8-postepy x -ekran postepy
+          zdjecie 9-start - -ekran dzis -start 1
+      - name: Zapis na gałęzi projekt-ekrany
+        if: always()
+        run: |
+          mkdir wynik && cp -R ekrany/. wynik/ && cd wynik
+          git init -q -b projekt-ekrany && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Budowa ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" projekt-ekrany

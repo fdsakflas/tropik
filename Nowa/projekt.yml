@@ -1,0 +1,33 @@
+name: Nowa
+options:
+  bundleIdPrefix: pl.tropik
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Nowa:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        excludes: [projekt.yml, dane.py, "*.xcodeproj"]
+      - ../App/Store.swift
+      - ../App/Reminders.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.tropik.trening
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Progress
+        CFBundleDevelopmentRegion: pl
+        CFBundleLocalizations: [pl]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIUserInterfaceStyle: Dark
