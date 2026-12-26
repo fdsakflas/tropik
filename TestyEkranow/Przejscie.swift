@@ -113,7 +113,7 @@ final class Przejscie: XCTestCase {
 
     func testBudzikIPassa() {
         app.terminate()
-        app.launchArguments += ["-pobudka", "1"]
+        app.launchArguments += ["-pobudka", "1", "-bezZgody", "1"]
         app.launch()
         dotknij("Zaczynamy")
         let guzik = app.buttons["Wyłącz budzik"].firstMatch
@@ -139,10 +139,11 @@ final class Przejscie: XCTestCase {
         let g = app.buttons.containing(.staticText, identifier: "Godziny i dzwonki").firstMatch
         XCTAssertTrue(g.waitForExistence(timeout: 8))
         Thread.sleep(forTimeInterval: 2)
-        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "iPhone nie przyjął")).firstMatch.exists)
         g.tap()
         jest("Godziny")
         zrzut("budzik")
+        app.swipeUp()
+        zrzut("budzik-dol")
     }
 
     func testPozostaleEkrany() {

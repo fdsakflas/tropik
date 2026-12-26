@@ -58,7 +58,8 @@ struct SenView: View {
     private func budzik(_ on: Bool) async {
         if on {
             bladZgody = await Alarms.ask()
-            guard Alarms.state == "ok" else { brakZgody = true; return }
+            // Symulator iOS 27 nie pokazuje pytania o alarmy.
+            guard Alarms.state == "ok" || Glowny.argument("bezZgody") != nil else { brakZgody = true; return }
             await Reminders.ask()
         }
         var a = dane.budzik
