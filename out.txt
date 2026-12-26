@@ -1,0 +1,161 @@
+[('iOS 27.0', '/Library/Developer/CoreSimulator/Volumes/iOS_24A434/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot'), ('iOS 27.1', '/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.94425.0.b3RXM4/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.1.simruntime/Contents/Resources/RuntimeRoot'), ('iOS 27.2', '/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.8117.0.xwpIsn/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot'), ('iOS 27.2', '/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.ObS31G/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot')]
+/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.2.91016.19.ObS31G/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.2.simruntime/Contents/Resources/RuntimeRoot
+ActionKit.framework Localizable.strings | Asleep (Parameter Value) | Sen
+ActionKit.framework Localizable.strings | Please select an end date that is after the start date. | Wybierz datę końcową późniejszą od daty początkowej.
+ActionKit.framework Localizable.strings | Start Date | Data początkowa
+ActionKit.framework Localizable.strings | Start Date (WFCalendarItemStartDate) | Data początkowa
+ActionKit.framework Localizable.strings | Allow “%1$@” to use %2$@ in JavaScript for Automation? | Pozwolić „%1$@” użyć %2$@ w JavaScript for Automation?
+ActionKit.framework Localizable.strings | Health samples | Próbki aplikacji Zdrowie
+ActionKit.framework Localizable.strings | End Date (Content Property Name) | Data końcowa
+ActionKit.framework Localizable.strings | Please select a type for this Health sample. | Wybierz typ tej próbki aplikacji Zdrowie.
+ActionKit.framework Localizable.strings | An invalid start date was provided. Please provide a start date for this event. | Podano nieprawidłową datę początkową. Podaj datę rozpoczęcia tego wydarzenia.
+ActionKit.framework Localizable.strings | Health Sample | Próbka zdrowia
+ActionKit.framework Localizable.strings | Start Date (Content Property Name) | Data początkowa
+ActionKit.framework Localizable.strings | Please select a unit of measurement for this Health sample. | Wybierz jednostkę pomiaru tej próbki aplikacji Zdrowie.
+ActionKit.framework Localizable.strings | Allow “%1$@” to control your apps using JavaScript for Automation? The specific  | Pozwolić „%1$@” sterować Twoimi aplikacjami, używając skryptu JavaScript for Automation? Części wykonywanych przez niego operacji nie można przeglądać w aplikacji Skróty. Ponadto, może on odczytywać i usuwać wrażliwe dane.
+ActionKit.framework Localizable.strings | An invalid end date was provided. Please provide an end date for this event. | Podano nieprawidłową datę zakończenia. Podaj datę zakończenia tego wydarzenia.
+ActionKit.framework Localizable.strings | Blood Pressure End Date | Koniec pomiaru ciśnienia tętniczego
+ActionKit.framework Localizable.strings | End Date (WFCalendarItemEndDate) | Data końcowa
+ActionKit.framework Localizable.strings | Allow “%1$@” to use %2$@ in a new Health sample? | Pozwolić „%1$@” użyć %2$@ w nowej próbce danych zdrowotnych?
+ActionKit.framework Localizable.strings | Blood Pressure Start Date | Początek pomiaru ciśnienia tętniczego
+ActionKit.framework Localizable.strings | Health Samples | Próbki aplikacji Zdrowie
+ActionKit.framework Localizable.strings | Health sample | Próbka zdrowia
+ActionKit.framework Localizable.strings | Health Sample Type | Typ próbki zdrowia
+ActionKit.framework Localizable.strings | Date Format (WFDateFormatStyle) | Format daty
+WorkflowKit.framework Localizable.strings | Get Details of Health Sample (Action Name) | Pobierz szczegóły próbki aplikacji Zdrowie
+WorkflowKit.framework Localizable.strings | If you reconnect to any WLAN network within 3 minutes of being disconnected, thi | Jeśli połączysz się ponownie z dowolną siecią WLAN w ciągu 3 minut od odłączenia, ta automatyzacja zostanie uruchomiona jeszcze raz.
+WorkflowKit.framework Localizable.strings | This automation requires a newer version of Shortcuts. | Ta automatyzacja wymaga nowszej wersji aplikacji Skróty.
+WorkflowKit.framework Localizable.strings | “When Weather is opened or closed” | „Gdy otwarto lub zamknięto aplikację Pogoda”
+WorkflowKit.framework Localizable.strings | The automation “%@” is not supported on %@. | %2$@ nie obsługuje automatyzacji „%1$@”.
+WorkflowKit.framework Localizable.strings | Automation was disabled because the folder was moved to trash | Automatyzacja została wyłączona; folder został przeniesiony do kosza
+WorkflowKit.framework Localizable.strings | Automatically runs this shortcut when the specified app is opened or closed. | Automatycznie uruchamia ten skrót po otwarciu lub zamknięciu określonej aplikacji.
+WorkflowKit.framework Localizable.strings | homekit|accessories|accessory|automation|smart|house|my|home|control | homekit|akcesoria|akcesorium|automatyzacja|inteligentny|inteligentne|dom|mój|sterowanie
+WorkflowKit.framework Localizable.strings | Configure %@ to enable this automation. | Skonfiguruj %@, aby włączyć tę automatyzację.
+WorkflowKit.framework Localizable.strings | Failed to find valid start and end dates in input. | Nie można znaleźć poprawnej daty początkowej i końcowej w danych wejściowych.
+WorkflowKit.framework Localizable.strings | Run After Confirmation | Uruchom po potwierdzeniu
+WorkflowKit.framework Localizable.strings | This device doesn’t support this automation trigger. | To urządzenie nie obsługuje tego wyzwalacza automatyzacji.
+WorkflowKit.framework Localizable.strings | Automation Input | Dane wejściowe automatyzacji
+WorkflowKit.framework Localizable.strings | Start Date (Parameter Label) | Data początkowa
+WorkflowKit.framework Localizable.strings | record|playback|automation|event | nagrywaj|nagraj|rejestruj|odtwarzanie|automatyzacja|zdarzenie
+WorkflowKit.framework Localizable.strings | homekit|accessories|accessory|automation|smart|house|scene | homekit|akcesoria|akcesorium|automatyzacja|inteligentny|dom|scena
+WorkflowKit.framework Localizable.strings | automation | automatyzacja
+WorkflowKit.framework Localizable.strings | Value | Wartość
+WorkflowKit.framework Localizable.strings | When %@ is opened or closed | Gdy otwarto lub zamknięto %@
+WorkflowKit.framework Localizable.strings | Log Health Sample (Action Name) | Zarejestruj próbkę zdrowia
+WorkflowKit.framework Localizable.strings | If you reconnect to any Wi-Fi network within 3 minutes of being disconnected, th | Jeśli połączysz się ponownie z dowolną siecią Wi‑Fi w ciągu 3 minut od odłączenia, ta automatyzacja zostanie uruchomiona jeszcze raz.
+WorkflowKit.framework Localizable.strings | This automation is not supported in this version of Shortcuts. | Ta automatyzacja nie jest obsługiwana w tej wersji aplikacji Skróty.
+WorkflowKit.framework Localizable.strings | This action executes a JavaScript for Automation (JXA) script. | Ta czynność wykonuje skrypt JavaScript for Automation (JXA).
+WorkflowKit.framework Localizable.strings | App | Aplikacja
+WorkflowKit.framework Localizable.strings | Apple Watch Workout automations are only available on iPhone. | Automatyzacje dotyczące treningów z Apple Watch są dostępne tylko na iPhonie.
+WorkflowKit.framework Localizable.strings | This automation is not supported on this device. | Ta automatyzacja nie jest obsługiwana na tym urządzeniu.
+WorkflowKit.framework Localizable.strings | workflow|automation|url schemes|real magic | kolejka czynności|kolejka|czynności|automatyzacja|automatyzuj|automatyzowanie|schematy url|magiczne
+WorkflowKit.framework Localizable.strings | What type of health sample are you logging? (WFQuantitySampleType) | Jaki typ próbki aplikacji Zdrowie rejestrujesz?
+WorkflowKit.framework Localizable.strings | This automation can only run on %@. | %@ jest jedynym urządzeniem, na którym można uruchamiać tę automatyzację.
+WorkflowKit.framework Localizable.strings | The automation “%@” is not supported on this device. | To urządzenie nie obsługuje automatyzacji „%@”.
+WorkflowKit.framework Localizable.strings | The automation “%@” can only run on %@. | Uruchomienie automatyzacji „%@” wymaga innego urządzenia (%@).
+WorkflowKit.framework Localizable.strings | End Date (WFSampleEndDate) | Data końcowa
+WorkflowKit.framework Localizable.strings | End Date | Data końcowa
+WorkflowKit.framework Localizable.strings | Unsupported Automation | Nieobsługiwana automatyzacja
+WorkflowKit.framework Localizable.strings | Run Immediately | Uruchom od razu
+WorkflowKit.framework Localizable.strings | All | Wszystkie
+WorkflowKit.framework Localizable.strings | Start Date | Data początkowa
+WorkflowKit.framework Localizable.strings | Run JavaScript for Mac Automation (Action Name) | Wykonaj JavaScript for Mac Automation
+WorkflowKit.framework Localizable.strings | To create new automations with home accessories, you’ll need to update to the la | Aby móc tworzyć automatyzacje akcesoriów w domu, musisz uaktualnić platformę Apple Home do najnowszej wersji.
+WorkflowKit.framework Localizable.strings | Find Health Samples (Action Name) | Znajdź próbki aplikacji Zdrowie
+WorkflowKit.framework Localizable.strings | Configure this automation. | Konfiguruj tę automatyzację.
+WorkflowKit.framework Localizable.strings | This automation is not supported on %@. | %@ nie obsługuje tej automatyzacji.
+WorkflowKit.framework Localizable.strings | Run JavaScript for Automation with ${Input} (Parameter Summary) | Wykonaj JavaScript for Automation, używając ${Input}
+WorkflowKit.framework Localizable.strings | Health Sample (Default Output Name) | Próbka zdrowia
+WorkflowKit.framework Localizable.strings | End date (%1$@) cannot be earlier than start date (%2$@). | Data końcowa (%1$@) nie może być wcześniejsza niż początkowa (%2$@).
+WorkflowKit.framework Localizable.strings | Add Filter | Dodaj filtr
+WorkflowKit.framework Localizable.strings | When %@ is opened | Gdy otwarto %@
+WorkflowKit.framework Localizable.strings | New Shortcut | Nowy skrót
+WorkflowKit.framework Localizable.strings | Automation was disabled because the folder exceeds maximum allowed size | Automatyzacja została wyłączona; wielkość folderu przekracza dozwolony limit
+WorkflowUI.framework Localizable.strings | Failed to delete automation | Nie udało się usunąć automatyzacji
+WorkflowUI.framework Localizable.strings | Select Variable | Wybierz zmienną
+WorkflowUI.framework Localizable.strings | Delete this automation? | Usunąć tę automatyzację?
+WorkflowUI.framework Localizable.strings | Automation | Automatyzacja
+WorkflowUI.framework Localizable.strings | No Automations | Brak automatyzacji
+WorkflowUI.framework Localizable.strings | Failed to disable automation | Nie udało się wyłączyć automatyzacji
+WorkflowUI.framework Localizable.strings | To use home accessories for shortcuts and automations, you’ll need to update to  | Aby móc używać akcesoriów w domu w skrótach i automatyzacjach, musisz uaktualnić platformę Apple Home do najnowszej wersji.
+WorkflowUI.framework Localizable.strings | Failed to enable automation | Nie udało się włączyć automatyzacji
+WorkflowUI.framework Localizable.strings | Failed to update automation | Nie udało się uaktualnić automatyzacji
+WorkflowUI.framework Localizable.strings | Failed to create automation | Nie udało się utworzyć automatyzacji
+WorkflowUI.framework Localizable.strings | Delete Automation | Usuń automatyzację
+WorkflowUI.framework Localizable.strings | Create New Shortcut | Utwórz nowy skrót
+WorkflowUI.framework Localizable.strings | Automation Error | Błąd automatyzacji
+WorkflowUI.framework Localizable.strings | New Automation | Nowa automatyzacja
+WorkflowUI.framework Localizable.strings | All | Wszystkie
+WorkflowUI.framework Localizable.strings | This automation will be removed from the Home app. | Ta automatyzacja zostanie usunięta z aplikacji Dom.
+WorkflowEditor.framework Localizable.strings | Folder automations cannot point at the trash folder | Automatyzacje folderów nie mogą wskazywać na folder kosza
+WorkflowEditor.framework Localizable.strings | File automations cannot point at the trash folder | Automatyzacje plików nie mogą wskazywać na folder kosza
+WorkflowEditor.framework Localizable.strings | File automations cannot point at files on external drives | Automatyzacje plików nie mogą wskazywać na pliki na dyskach zewnętrznych
+WorkflowEditor.framework Localizable.strings | Automation is turned off | Automatyzacja jest wyłączona
+WorkflowEditor.framework Localizable.strings | Add actions from below to create a shortcut. | Aby utworzyć skrót, dodaj czynności z listy poniżej.
+WorkflowEditor.framework Localizable.strings | Select Variable | Wybierz zmienną
+WorkflowEditor.framework Localizable.strings | Clear Variable (Variable Editor) | Wymaż zmienną
+WorkflowEditor.framework Localizable.strings | Clear Variable | Wymaż zmienną
+WorkflowEditor.framework Localizable.strings | Value | Wartość
+WorkflowEditor.framework Localizable.strings | Folder automations cannot point at external drives | Automatyzacje folderów nie mogą wskazywać na dyski zewnętrzne
+WorkflowEditor.framework Localizable.strings | Automation will run when file contents are changed or file is renamed. | Automatyzacja będzie uruchamiana, gdy nazwa lub zawartość pliku zostanie zmieniona.
+WorkflowEditor.framework Localizable.strings | The selected external drive could not be used for your automation. | Wybranego dysku zewnętrznego nie można użyć w automatyzacji.
+WorkflowEditor.framework Localizable.strings | The selected file could not be used for your automation. | Wybranego pliku nie można użyć w automatyzacji.
+WorkflowEditor.framework Localizable.strings | Date Format | Format daty
+WorkflowEditor.framework Localizable.strings | or add actions from below. | lub dodaj czynności z listy poniżej.
+WorkflowEditor.framework Localizable.strings | Tap to review your new shortcut. | Stuknij, aby przejrzeć nowy skrót.
+WorkflowEditor.framework Localizable.strings | Use the editor to make changes to the automations in this shortcut. | Aby wprowadzić zmiany w automatyzacjach tego skrótu, użyj edytora.
+WorkflowEditor.framework Localizable.strings | Looking up automations… | Szukam automatyzacji…
+WorkflowEditor.framework Localizable.strings | The selected directory could not be used for your automation. | Wybranego katalogu nie można użyć w automatyzacji.
+WorkflowEditor.framework Localizable.strings | Add actions from the right to create a shortcut. | Aby utworzyć skrót, dodaj czynności z listy po prawej.
+ContentKit.framework Localizable.strings | is in the last | jest w ciągu ost.
+ContentKit.framework Localizable.strings | Automation | Automatyzacja
+ContentKit.framework Localizable.strings | is today | jest dzisiaj
+ContentKit.framework Localizable.strings | App | Aplikacja
+ContentKit.framework Localizable.strings | JavaScript for Automation | JavaScript for Automation
+ContentKit.framework Localizable.strings | End Date (Content Property Name) | Data końcowa
+ContentKit.framework Localizable.strings | Start Date (Content Property Name) | Data początkowa
+ContentKit.framework Localizable.strings | Reminder Start Date | Data rozpoczęcia przypomnienia
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_REM | REM
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_CORE | Bazowy
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_DEEP | Głęboki
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_DEEP_INTERVALS | Interwały snu głębokiego: %@
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_UNSPECIFIED | Sen
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_AWAKE_DESCRIPTION | Zasypianie zajmuje pewien czas, a każdy z nas czasami budzi się w nocy. Czas ten jest pokazywany na wykresach jako Czuwanie.
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_CORE_INTERVALS | Interwały snu bazowego: %@
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_DEEP_DESCRIPTION | Ta faza nazywana jest również snem wolnofalowym. W jej trakcie Twoje ciało regeneruje się i wyzwala ważne hormony. Trwa dłużej w pierwszej połowie nocy. Ponieważ sen głęboki jest bardzo relaksujący, często trudno jest się z niego wybudzić.
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_REM_DESCRIPTION | Badania pokazują, że faza REM może odgrywać kluczową rolę w zapamiętywaniu i odświeżaniu mózgu. To w jej trakcie pojawia się najwięcej snów, a gałki oczne mogą wykonywać ruchy z boku na bok. Pierwsza faza REM pojawia się po około 90 minutach od zaśnięcia.
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_REM_INTERVALS | Interwały snu REM: %@
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_CORE_DESCRIPTION | W tej fazie aktywność mięśniowa i temperatura ciała obniżają się. Spędzasz w niej większość nocy. Mimo że czasem nazywa się ją lekkim snem, jest równie ważna jak pozostałe.
+HealthUI.framework HealthUI-Localizable-Acacia.strings | ASLEEP_UNSPECIFIED_INTERVALS | Interwały snu: %@
+HealthUI.framework HealthUI-Localizable.strings | ASLEEP | Sen
+HealthUI.framework HealthUI-Localizable.strings | SOURCE | Źródło
+HealthUI.framework HealthUI-Localizable.strings | DURATION | Czas trwania
+HealthUI.framework HealthUI-Localizable.strings | DAY | Dzień
+HealthUI.framework HealthUI-Localizable.strings | AWAKE | Czuwanie
+HealthUI.framework HealthUI-Localizable.strings | ASLEEP_AVERAGE | Śr. czas snu
+HealthUI.framework HealthUI-Localizable.strings | SLEEP | Sen
+HealthKit.framework Localizable-DataTypes.strings | STEPS | Kroki
+Shortcuts.app AppIntents.strings | App | Aplikacja
+Shortcuts.app AppIntents.strings | Creates a new Shortcuts folder | Tworzy nowy folder Skrótów
+Shortcuts.app AppIntents.strings | The name of the new shortcut | Nazwa nowego skrótu
+Shortcuts.app AppIntents.strings | Generates a new shortcut from a text description using Apple Intelligence. | Generuje nowy skrót na podstawie opisu tekstowego, używając Apple Intelligence.
+Shortcuts.app Localizable.strings | Automations | Automatyzacje
+Shortcuts.app Localizable.strings | Unified Automations | Jednolite automatyzacje
+Shortcuts.app Localizable.strings | New Shortcut | Nowy skrót
+Shortcuts.app Localizable.strings | Automations are now built directly into your shortcuts, including the ones you s | Automatyzacje są teraz wbudowane bezpośrednio w Twoje skróty, również te, które udostępniasz. Aby utworzyć automatyzację, stuknij w przycisk Dodaj.
+Shortcuts.app Localizable.strings | New Automation | Nowa automatyzacja
+Shortcuts.app Localizable.strings | Automation | Automatyzacja
+Shortcuts.app AppIntents.strings | App | Aplikacja
+Shortcuts.app AppIntents.strings | Creates a new Shortcuts folder | Tworzy nowy folder Skrótów
+Shortcuts.app AppIntents.strings | The name of the new shortcut | Nazwa nowego skrótu
+Shortcuts.app AppIntents.strings | Generates a new shortcut from a text description using Apple Intelligence. | Generuje nowy skrót na podstawie opisu tekstowego, używając Apple Intelligence.
+VoiceShortcuts.framework Localizable.strings | Automations will run once your device is unlocked. | Automatyzacje zostaną uruchomione, gdy odblokujesz urządzenie.
+VoiceShortcuts.framework Localizable.strings | your automation | Twoja automatyzacja
+VoiceShortcuts.framework Localizable.strings | Automation failed | Błąd automatyzacji
+VoiceShortcuts.framework Localizable.strings | Automations will run once your iPad is unlocked. | Automatyzacje zostaną uruchomione, gdy odblokujesz iPada.
+VoiceShortcuts.framework Localizable.strings | Automations will run once your iPod is unlocked. | Automatyzacje zostaną uruchomione, gdy odblokujesz iPoda.
+VoiceShortcuts.framework Localizable.strings | Disable All Automations | Wyłącz wszystkie automatyzacje
+VoiceShortcuts.framework Localizable.strings | Disable Automations | Wyłącz automatyzacje
+VoiceShortcuts.framework Localizable.strings | Automations will run once your Mac is unlocked. | Automatyzacje zostaną uruchomione, gdy odblokujesz Maca.
+VoiceShortcuts.framework Localizable.strings | Automations will run once your iPhone is unlocked. | Automatyzacje zostaną uruchomione, gdy odblokujesz iPhone’a.
+['CustomerEngagementUIService.app', 'MobileSMS.app', 'AppleTV.app', 'MTLReplayer.app', 'PridePosterApp.app', 'PassbookStub.app', 'AccessorySetupUI.app', 'Siri.app', 'SLYahooAuth.app', 'ExposureNotificationRemoteViewService.app', 'ClarityCamera.app', 'SafetyMonitorApp.app', 'Music.app', 'PDUIApp.app', 'ClarityPhotos.app', 'Family.app', 'Bridge.app', 'VideoSubscriberAccountViewService.app', 'AppleCashStickerPackHost.app', 'AuthenticationServicesUI.app', 'AAUIViewService.app', 'Games.app', 'HashtagImages.app', 'ColorPickerUIService.app', 'SoftwareUpdateUIService.app', 'ProximityReaderSceneUI.app', 'CompanionViewService.app', 'AppleIDSetupUIService.app', 'Photo Booth.app', 'PeopleViewService.app', 'WebSheet.app', 'Files.app', 'Books.app', 'UnityPosterApp.app', 'AppDeletionUIHost.app', 'GAXApp.app', 'HomeControlService.app', 'CarPlaySplashScreen.app', 'SiriApp.app', 'CTKUIService.app', 'MobileMail.app', 'PassbookUIService.app', 'AppStore.app', 'CompanionSetup.app', 'HeadphoneProxService.app', 'WeatherPosterApp.app', 'MediaRemoteUIService.app', 'AppleVisionProApp.app', 'Passbook.app', 'PassbookSecureUIService.app', 'Transfer to Android.app', 'ShortcutsUI.app', 'AMSUIAuthenticationViewService.app', 'StoreDemoViewService.app', 'PASViewService.app', 'ClipViewService.app', 'PencilPairingAngel.app', 'FaceTimeLinkTrampoline.app', 'KaleidoscopePosterApp.app', 'ActivityMessagesApp.app', 'TDGSharingViewService.app', 'TermsAndConditionsViewService.app', 'ActivityProgressUI.app', 'AutoFillSuggestions.app', 'PosterBoard.app', 'HomeUIService.app', 'HDSViewService.app', 'AuthKitUIService.app', 'Freeform.app', 'Siri AI.app', 'Passwords.app', 'StoreKitUIService.app', 'WebContentRestrictionsUI.app', 'AMSEngagementViewService.app', 'Preview.app', 'DDActionsService.app', 'AirPlaySenderUIApp.app', 'SharingUIService.app', 'GameCenterWidgets.app', 'News.app', 'MobileCal.app', 'Device Recovery Assistant.app', 'FamilyExtensionHost.app', 'MomentsUIService.app', 'TirePressure.app', 'AskToUIHost.app', 'ContactPhotoCarouselRemoteAlert.app', 'WidgetRenderer_WatchFaces.app', 'SystemVoiceAssistant.app', 'GameCenterUIService.app', 'ShazamEventsApp.app', 'TrustInsightsUIService.app', 'Tamale.app', 'CinematicFramingOnboardingUI.app', 'Coverage Details.app', 'PreBoard.app', 'Podcasts.app', 'ScreenTimeSettingsShield.app', 'BrowserKitViewService.app', 'LocalAuthenticationUIService.app', 'SIMSetupUIBannerServiceApp.app', 'Feedback Assistant iOS.app', 'Health.app', 'FindMyRemoteUIService.app', 'Charge.app', 'SharingViewService.app', 'MobileNotes.app', 'StickersUltra.app', 'MusicRecognition.app', 'InputUI.app', 'Print Center.app', 'BacklinkIndicator.app', 'DiagnosticsService.app', 'FinanceUIService.app', 'Enhanced Logging.app', 'WidgetRenderer_StandBy.app', 'CoreIDVUIService.app', 'Climate.app', 'BusinessExtensionsWrapper.app', 'CarPlayWallpaper.app', 'ContinuitySingShieldUI.app', 'FindingUI.app', 'Rushmore.app', 'BusinessChatViewService.app', 'MessagesRemoteAlerts.app', 'BarcodeScanner.app', 'WidgetRenderer_CarPlay.app', 'Contacts.app', 'FTMInternal.app', 'PeopleMessageService.app', 'NewDeviceSetupUIService.app', 'SpringBoardEducation.app', 'CarCamera.app', 'CredentialSharingUIViewService.app', 'Batteries.app', 'Screen Time.app', 'DisplayCal.app', 'WidgetRenderer_Activities.app', 'Media.app', 'FaceTime.app', 'HomeProximityDynamicIslandUIService.app', 'DeviceHub.app', 'SleepLockScreen.app', 'Shortcuts.app', 'Closures.app', 'MBHelperApp.app', 'CameraOverlayAngel.app', 'AegirProxyApp.app', 'Fitness.app', 'MusicUIService.app', 'BusinessActionSheet.app', 'AdaptiveMusicApp.app', 'Text Message Filter.app', 'HelloPoster.app', 'Measure.app', 'MobileTimer.app', 'FontInstallViewService.app', 'TVSetupUIService.app', 'MXUIServiceApp.app', 'MobileSafari.app', 'FinanceStub.app', 'AXUIViewService.app', 'HearingApp.app', 'LimitedAccessPromptView.app', 'TrackingUIService.app', 'ScreenContinuityShell.app', 'NetworkEndpointPickerUI.app', 'Maps.app', 'SOSBuddy.app', 'ScreenshotServicesService.app', 'EventViewService.app', 'AnimojiStickers.app', 'RepairCal.app', 'CarPlaySettings.app', 'Camera.app', 'AuthorizationPromptService.app', 'EyeReliefUI.app', 'RemotePaymentPassActionsService.app', 'Photos.app', 'Preferences.app', 'ClockAngel.app', 'LimitedModeShieldApp.app', 'Vehicle.app', 'HealthENLauncher.app', 'RemoteiCloudQuotaUI.app', 'SequoiaTranslator.app', 'MessagesViewService.app', 'Spotlight.app', 'FontPickerUIService.app', 'HomeCaptiveViewService.app', 'LoginUI.app', 'Calculator.app', 'GuestUserHandoverSetup.app', 'DKPairingUIService.app', 'WidgetRenderer_Default.app', 'AccessoryNotificationsSourceSelection.app', 'CheckerBoardRemoteSetup.app', 'EmojiPoster.app', 'FamilyControlsAuthenticationUI.app', 'CTCarrierSpaceAuth.app', 'StickerPickerService.app', 'iMessageAppsViewService.app', 'PassbookUISceneService.app', 'HealthPrivacyService.app', 'MediaRemoteUI.app', 'SESUIServiceApp.app', 'ScreenSharingViewService.app', 'SleepWidgetContainer.app', 'AppDistributionLaunchAngel.app', 'AppSSOUIService.app', 'Journal.app', 'ServicesPaymentAngel.app', 'WidgetRenderer_Snapshots.app', 'Image Playground.app', 'AccountAuthenticationDialog.app', 'FindMyExtensionContainer.app', 'WritingToolsUIService.app', 'FMDMagSafeSetupRemoteUI.app', 'PhotosUIService.app', 'AppProtectionUIHost.app', 'AirDropUI.app', 'TVAccessViewService.app', 'SystemPaperViewService.app', 'HealthENBuddy.app', 'SupportFlow.app', 'CarPlaySetup.app', 'iCloud.app', 'GradientPoster.app', 'DockFolderViewService.app', 'Diagnostics.app', 'DiagnosticsReporter.app', 'Reminders.app', 'AVKitRoutingService.app', 'Web.app', 'ReplayKitAngel.app', 'AXRemoteViewService.app', 'RecoverDeviceUI.app', 'CTNotifyUIService.app', 'TVRemote.app', 'PreviewShell.app', 'SubcredentialUIService.app', 'ProximityReaderUIService.app', 'ImagePlaygroundPosterApp.app', 'Jellyfish.app', 'Sidecar.app', 'WorkoutRemoteViewService.app', 'MagnifierAngel.app', 'StoreKitUISceneService.app', 'ContinuityCaptureShieldUI.app', 'GameTrampoline.app', 'SafariViewService.app', 'AccessibilityReader_iOS.app', 'CheckerBoard.app', 'Trip.app', 'GameCenterRemoteAlert.app', 'FeedbackRemoteView.app', 'SIMSetupUIService.app', 'iCloud+.app', 'ScreenTimeUnlock.app', 'DictationExperience.iOS.app', 'Magnifier.app']
