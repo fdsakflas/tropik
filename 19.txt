@@ -1,0 +1,8 @@
+xy 201 772
+wait 5
+home
+wait 2
+app com.apple.springboard
+tap Progress
+wait 14
+app pl.tropik.trening
