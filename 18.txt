@@ -1,0 +1,6 @@
+xy 38 84
+wait 2
+home
+wait 2
+launch pl.tropik.trening
+wait 10
