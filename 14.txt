@@ -1,0 +1,4 @@
+type Aplikacja
+wait 2
+xy 180 240
+wait 3
