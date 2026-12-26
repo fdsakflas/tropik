@@ -1,0 +1,29 @@
+2 [201,437] Progress
+1 [201,437] Progress
+1 [201,437] Start, region
+1 [201,108] Progress = 2
+48 [116,108] Progress = Progress
+48 [148,140] Trening w domu i dobre nawyki = Trening w domu i dobre nawyki
+1 [201,630] formularz
+1 [113,421] Ksywka
+48 [59,421] Ksywka = Ksywka
+49 [289,421] Ksywka = Wpisz
+1 [160,479] Pobudka do szkoły
+48 [98,479] Pobudka do szkoły = Pobudka do szkoły
+1 [336,479] Pobudka do szkoły = 06:45
+48 [336,478] 06:45 = 06:45
+1 [137,535] Pompki z prostym ciałem
+48 [121,535] Pompki z prostym ciałem = Pompki z prostym ciałem
+1 [313,535] Pompki z prostym ciałem = 8–25
+48 [105,603] Mam w domu drążek = Mam w domu drążek
+40 [201,603] Mam w domu drążek = 0
+48 [96,657] Mam lekkie hantle = Mam lekkie hantle
+40 [201,657] Mam lekkie hantle = 0
+48 [198,710] Bez sprzętu wystarczą butelki z wodą, plecak z książkami i krzesło. Dane zostają tylko w tym telefonie. = Bez sprzętu wystarczą butelki z wodą, plecak z książkami i krzesło. Dane zostają tylko w t
+9 [201,772] Zaczynamy
+9 [201,842] Mam już wyniki z innego telefonu
+9 [148,842] Mam już wyniki z innego telefonu = Mam już wyniki z innego telefonu
+1 [384,437] Pasek przewijania pionowego, 1 strona = 0%
+1 [201,856] Pasek przewijania poziomego, 1 strona = 0%
+1 [384,437] Pasek przewijania pionowego, 1 strona = 0%
+1 [201,856] Pasek przewijania poziomego, 1 strona = 0%
