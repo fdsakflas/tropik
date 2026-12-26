@@ -134,19 +134,19 @@ struct OpaskaView: View {
                 Kroki(["Otwórz Profil, potem Dane innych firm i Zdrowie.", "Włącz kroki i sen.", "Zsynchronizuj opaskę i sprawdź w Zdrowiu, czy są kroki z Mi Fitness."])
             }
             Section("2. Kroki") {
-                Kroki(["W Skrótach utwórz nowy skrót. Czynności znajdziesz w polu Szukaj na dole.", "Dodaj „Znajdź próbki aplikacji Zdrowie” i pozwól na dostęp do kroków.", "Dodaj filtr. Zmień „Wartość” na „Źródło” i wybierz Mi Fitness.",
-                       "Dodaj „Zapisz kroki z opaski”. Pierwsze pole wypełni się samo.", "Dotknij pola „Data początkowa”, nad klawiaturą wybierz „Próbki aplikacji Zdrowie”, a w panelu zaznacz „Data początkowa”."])
+                Kroki(["W Skrótach utwórz nowy skrót. Czynności znajdziesz w polu Szukaj na dole.", "Dodaj „Znajdź próbki aplikacji Zdrowie” (nie „Pobierz szczegóły próbki”) i pozwól na dostęp do kroków.", "Dodaj filtr. Zmień „Wartość” na „Źródło” i wybierz Mi Fitness.",
+                       "Dodaj „Zapisz kroki z opaski”. Pierwsze pole wypełni się samo.", "Dotknij pola „Data początkowa”, nad klawiaturą wybierz „Próbki aplikacji Zdrowie”, a w panelu zaznacz „Data początkowa”.", "W tym samym panelu zmień „Format czasu” z „Brak” na „Krótki”."])
             }
             Section("3. Sen") {
-                Kroki(["W tym samym skrócie dodaj drugi raz „Znajdź próbki aplikacji Zdrowie”.", "Zmień typ na Sen i pozwól na dostęp.", "Dodaj filtr: Źródło to Mi Fitness.",
-                       "Dodaj „Zapisz sen z opaski”. Pola dat wypełnij tak samo: raz „Data początkowa”, raz „Data końcowa”.", "Stuknij odtwarzanie na dole. Skrót pokaże, ile zapisów odebrał."])
+                Kroki(["Dopiero pod „Zapisz kroki z opaski” dodaj drugi raz „Znajdź próbki aplikacji Zdrowie”. Jeśli widzisz „Filtruj”, usuń tę czynność i dodaj ją niżej.", "Zmień typ na Sen i pozwól na dostęp.", "Dodaj filtr: Źródło to Mi Fitness.",
+                       "Dodaj „Zapisz sen z opaski”. Pola dat wypełnij tak samo: raz „Data początkowa”, raz „Data końcowa”.", "W obu polach ustaw „Format czasu” na „Krótki”. Bez godzin sen się nie policzy.", "Stuknij odtwarzanie na dole. Skrót pokaże, ile zapisów odebrał."])
             }
             Section {
                 Kroki(["W tym samym skrócie dotknij pola Szukaj, potem „Automatyzacja” i „Aplikacja”.", "W „Gdy otwarto aplikację” wybierz Progress."])
             } header: { Text("4. Uruchamianie samo") } footer: { Text("Otwieraj Mi Fitness raz dziennie, bo wtedy opaska oddaje dane.") }
             Section {
-                Toggle("Kroki także z iPhone'a", isOn: Binding { dane.tak("autoSteps") } set: { v in dane.ustaw("autoSteps", v); Task { await dane.pobierzKroki() } })
-            } footer: { Text("Kroki z telefonu i opaski się nie dodają. Liczy się większa liczba.") }
+                Toggle("Kroki także z iPhone'a", isOn: Binding { dane.krokiTelefonu } set: { v in dane.krokiTelefonu = v; Task { await dane.pobierzKroki() } })
+            } footer: { Text("Na ekranie Dziś zobaczysz oba wyniki. Nie dodają się, do celu liczy się większy.") }
         }
         .arkusz("Mi Band")
         .safeAreaBar(edge: .bottom) { OtworzSkroty() }

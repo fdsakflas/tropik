@@ -19,9 +19,9 @@ struct DzisView: View {
                 if !sprawy.isEmpty || dane.zmianaNaTenTydzien != nil { Section { drobne }.listRowBackground(Color.clear) }
                 Section { opaska } header: {
                     HStack {
-                        Text("Mi Band")
+                        Text("Kroki i sen")
                         Spacer()
-                        if let o = dane.opaska { Text(o.kiedy, format: .relative(presentation: .named)).fontWeight(.regular) }
+                        if let o = dane.opaska { Text("Mi Band \(o.kiedy.formatted(.relative(presentation: .named)))").fontWeight(.regular) }
                     }
                 }
                 .listRowBackground(Color.clear)
@@ -127,12 +127,17 @@ struct DzisView: View {
     // MARK: opaska i plan
 
     private var opaska: some View {
-        HStack(spacing: 0) {
-            pomiar("Kroki", dane.kroki.map { $0.formatted() } ?? "–", dane.celKrokow.map { "z \($0.formatted())" } ?? "dzisiaj",
+        HStack(alignment: .top, spacing: 0) {
+            pomiar("Kroki", dane.kroki.map { $0.formatted() } ?? "–", (dane.celKrokow.map { "z \($0.formatted())" } ?? "dzisiaj") + zrodla,
                    Double(dane.kroki ?? 0) / Double(dane.celKrokow ?? 10_000))
             pomiar("Sen", dane.senDzis.map(czasSnu) ?? "–", "cel \(czasSnu(dane.celSnu))", (dane.senDzis ?? 0) / dane.celSnu)
         }
         .padding(.vertical, 6)
+    }
+
+    /// Dwa wyniki, gdy kroki liczy i telefon, i opaska.
+    private var zrodla: String {
+        [("iPhone", "stepsPhone"), ("Mi Band", "stepsBand")].compactMap { n, k in dane.kroki(z: k).map { "\n\(n) \($0.formatted())" } }.joined()
     }
 
     private func pomiar(_ nazwa: String, _ wartosc: String, _ cel: String, _ czesc: Double) -> some View {

@@ -48,9 +48,24 @@ extension Dane {
 
     /// Kroki z czujnika iPhone'a. Nigdy nie zmniejszają zapisanej liczby.
     func pobierzKroki() async {
-        guard tak("autoSteps") else { return }
-        let nowe = await Steps.lastWeek().filter { $0.value > liczbaKrokow($0.key) ?? -1 }
-        if !nowe.isEmpty { zmien("steps") { $0.merge(nowe) { $1 } } }
+        guard krokiTelefonu else { return }
+        zapiszKroki(z: "stepsPhone", await Steps.lastWeek())
+    }
+    var krokiTelefonu: Bool { get { tak("phoneSteps", domyslnie: true) } set { ustaw("phoneSteps", newValue) } }
+
+    /// Dzisiejszy wynik jednego urządzenia: "stepsPhone" albo "stepsBand".
+    func kroki(z zrodlo: String) -> Int? { (slownik(zrodlo)[dzis] as? NSNumber)?.intValue }
+
+    /// Każde urządzenie ma osobny wynik. Do celu liczy się większy, bo liczą te same kroki.
+    func zapiszKroki(z zrodlo: String, _ nowe: [String: Int]) {
+        var jedno = slownik(zrodlo), razem = slownik("steps"), zmiana = false
+        for (k, n) in nowe {
+            if n > (jedno[k] as? NSNumber)?.intValue ?? -1 { jedno[k] = n; zmiana = true }
+            if n > liczbaKrokow(k) ?? -1 { razem[k] = n; zmiana = true }
+        }
+        guard zmiana else { return }
+        raw[zrodlo] = jedno
+        ustaw("steps", razem)
     }
 
     // MARK: opaska
@@ -75,13 +90,12 @@ extension Dane {
         guard let x = Band.read(), let at = x["at"] as? NSNumber, at != slownik("band")["at"] as? NSNumber,
               let v = x["v"] as? [String], let d = x["d"] as? [Double], let s = x["s"] as? [Double], let e = x["e"] as? [Double], let k = x["k"] as? [String] else { return }
         let nowe = BandMath.steps(values: v, dates: d, now: teraz), noce = BandMath.sleep(starts: s, ends: e, kinds: k, now: teraz)
-        var steps = slownik("steps"), sleep = slownik("sleep")
-        for (dzien, n) in nowe where n > liczbaKrokow(dzien) ?? -1 { steps[dzien] = n }
+        var sleep = slownik("sleep")
+        zapiszKroki(z: "stepsBand", nowe)
         for (dzien, noc) in noce {
             let stary = sleep[dzien] as? [String: Any]
             if stary == nil || stary?["band"] != nil { sleep[dzien] = ["bed": noc.bed, "wake": noc.wake, "h": noc.hours, "band": 1] as [String: Any] }
         }
-        raw["steps"] = steps
         raw["sleep"] = sleep
         ustaw("band", ["at": at, "bad": v.count != d.count || s.count != e.count, "steps": !nowe.isEmpty, "sleep": !noce.isEmpty] as [String: Any])
     }

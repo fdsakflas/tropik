@@ -36,6 +36,9 @@ enum Band {
             .map { String($0.trimmingCharacters(in: .whitespaces).prefix(60)) }.filter { !$0.isEmpty }
     }
 
+    /// Skróty domyślnie wysyłają samą datę. Bez godzin nie da się policzyć snu.
+    static func hasTime(_ texts: [String]) -> Bool { texts.isEmpty || texts.contains { $0.contains(/\d:\d{2}/) } }
+
     /// Skróty zapisują daty w języku telefonu, na przykład „26 gru 2026 o 08:00”.
     static func times(_ texts: [String]) -> [Double] {
         let styles: [(DateFormatter.Style, DateFormatter.Style)] = [(.medium, .short), (.long, .short), (.short, .short), (.medium, .medium), (.long, .medium)]
@@ -88,7 +91,11 @@ struct SaveBandSleep: AppIntent {
     static var parameterSummary: some ParameterSummary { Summary("Zapisz sen \(\.$kinds) od \(\.$starts) do \(\.$ends)") }
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
-        let texts = Band.lines(starts), starts = Band.times(texts), ends = Band.times(Band.lines(ends))
+        let texts = Band.lines(starts), endTexts = Band.lines(ends)
+        guard Band.hasTime(texts), Band.hasTime(endTexts) else {
+            return .result(value: "Daty snu przyszły bez godzin. W obu polach dat dotknij zmiennej i ustaw „Format czasu” na „Krótki”.")
+        }
+        let starts = Band.times(texts), ends = Band.times(endTexts)
         try Band.save(["s": starts, "e": ends, "k": Band.lines(kinds)])
         guard starts.count == ends.count, starts.count == texts.count else {
             return .result(value: "Nie udało się odczytać snu. Początki: \(starts.count) z \(texts.count), końce: \(ends.count). \(texts.first ?? "")")

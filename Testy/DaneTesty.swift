@@ -97,6 +97,17 @@ final class DaneTesty: XCTestCase {
         }
     }
 
+    func testKrokiZDwochUrzadzen() throws {
+        let d = try dane(stare())
+        d.zapiszKroki(z: "stepsPhone", [d.dzis: 4210])
+        d.zapiszKroki(z: "stepsBand", [d.dzis: 60])
+        XCTAssertEqual(d.kroki, 4210)
+        XCTAssertEqual(d.kroki(z: "stepsPhone"), 4210)
+        XCTAssertEqual(d.kroki(z: "stepsBand"), 60)
+        d.zapiszKroki(z: "stepsBand", [d.dzis: 5000])
+        XCTAssertEqual(Dane().kroki, 5000)
+    }
+
     func testKopia() throws {
         let d = try dane(stare()), kopia = d.tekst
         XCTAssertFalse(d.wczytaj("cokolwiek"))
@@ -133,6 +144,12 @@ final class OpaskaTesty: XCTestCase {
         XCTAssertEqual(n?.bed, "23:00")
         XCTAssertEqual(n?.wake, "06:20")
         XCTAssertEqual(n?.hours ?? 0, 7, accuracy: 0.01)
+    }
+
+    func testDatyBezGodzin() {
+        XCTAssertFalse(Band.hasTime(["15 wrz 2026", "16 wrz 2026"]))
+        XCTAssertTrue(Band.hasTime(["15 wrz 2026 o 22:40"]))
+        XCTAssertTrue(Band.hasTime([]))
     }
 
     func testDatyPoPolsku() {
