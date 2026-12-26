@@ -1,0 +1,73 @@
+2 [201,437] Skróty
+45 [201,769] Szukaj
+43 [62,768] Szukaj
+9 [337,769] Dyktuj
+9 [337,769] Dyktuj
+9 [64,817] cofnij
+9 [132,817] przywróć
+9 [201,819] informacje
+9 [270,816] Udostępnij
+9 [338,819] odtwarzaj
+9 [100,506] Wybierz zmienną
+9 [301,506] Próbki aplikacji Zdrowie
+48 [301,506] Próbki aplikacji Zdrowie
+9 [499,506] Bieżąca data
+43 [446,506] Kalendarz
+48 [513,506] Bieżąca data
+9 [695,506] Dane wejściowe skrótu
+43 [602,506] Strzałka W Dół Na Dwóch Oknach Aplikacji Ułożonych W Stos
+48 [709,506] Dane wejściowe skrótu
+9 [931,506] Pytaj za każdym razem
+43 [838,506] Wiersze Komentarza
+48 [945,506] Pytaj za każdym razem
+9 [1111,506] Schowek
+43 [1073,505] Podkładka Z Klipsem
+48 [1124,506] Schowek
+9 [1285,506] Szczegóły urządzenia
+43 [1197,506] Iphone Trzeciej Generacji
+48 [1297,506] Szczegóły urządzenia
+9 [362,506] Zamknij
+1 [201,568] Predykcje wpisywania
+9 [67,568] Nie
+9 [201,568] A
+9 [335,568] To
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [0,590] Padding-Left
+20 [0,590] Padding-Right
+20 [24,624] Q
+20 [63,624] W
+20 [103,624] E
+20 [142,624] R
+20 [182,624] T
+20 [221,624] Y
+20 [261,624] U
+20 [300,624] I
+20 [340,624] O
+20 [379,624] P
+20 [43,678] A
+20 [83,678] S
+20 [122,678] D
+20 [162,678] F
+20 [202,678] G
+20 [241,678] H
+20 [280,678] J
+20 [320,678] K
+20 [359,678] L
+9 [30,732] shift
+20 [83,732] Z
+20 [122,732] X
+20 [162,732] C
+20 [202,732] V
+20 [241,732] B
+20 [280,732] N
+20 [320,732] M
+20 [373,732] usuń
+20 [53,786] cyfry
+20 [201,786] odstęp
+9 [350,786] gotowe
+9 [42,840] Emoji
+9 [359,839] Dyktuj
+9 [359,839] Dyktuj
