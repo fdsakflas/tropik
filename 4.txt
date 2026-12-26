@@ -1,0 +1,8 @@
+xy 303 101
+wait 1
+type Find Health
+wait 3
+xy 180 220
+wait 3
+xy 201 330
+wait 3
