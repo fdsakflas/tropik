@@ -9,14 +9,11 @@ permissions:
 jobs:
   zrzuty:
     runs-on: xcode-27
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        test: [Testy, TestyEkranow/Przejscie/testSkupienieITikTok, TestyEkranow/Przejscie/testCalyTrening, TestyEkranow/Przejscie/testPozostaleEkrany]
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Kompilacja i testy
+        timeout-minutes: 14
         run: |
           mkdir ekrany
           ID=$(xcrun simctl list devices available -j | python3 -c "
@@ -38,12 +35,12 @@ jobs:
               | grep -v builtin- | grep -E "error:|warning: .*(nil|unused|main actor)|BUILD|TEST|Test Case.*(passed|failed)" | sort -u | tee -a ekrany/kompilacja.txt
           }
           buduj build-for-testing 'generic/platform=iOS Simulator'
-          wait $START || true
-          buduj test-without-building "id=$ID" "-only-testing:${{ matrix.test }}" || BLAD=1
+          for i in $(seq 40); do kill -0 $START 2>/dev/null || break; sleep 3; done
+          buduj test-without-building "id=$ID" || BLAD=1
           cp /tmp/progress-ekrany/* ekrany/ 2>/dev/null || true
           exit ${BLAD:-0}
       - name: Zrzuty
-        if: always() && matrix.test == 'Testy' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[zrzuty]'))
+        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[zrzuty]'))
         env:
           WSZYSTKIE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: |
@@ -78,7 +75,7 @@ jobs:
       - name: Zapis wyniku na osobnej gałęzi
         if: always()
         run: |
-          G="projekt-ekrany-$(basename "${{ matrix.test }}")"
+          G=projekt-ekrany-wynik
           mkdir wynik && cp -R ekrany/. wynik/ && cd wynik
           git init -q -b "$G" && git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Budowa ${{ github.run_number }}"
