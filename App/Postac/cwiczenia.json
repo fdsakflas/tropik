@@ -1,0 +1,662 @@
+{
+ "exercises": [
+  {
+   "id": "pompki_lozko",
+   "name": "Pompki z rękami na łóżku",
+   "muscles": "Klatka i triceps",
+   "tip": "Łóżko przy ścianie, dłonie na twardym brzegu. Ciało proste od głowy do pięt.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Jeszcze jeden taki trening i przejdziesz na klasyczne pompki."
+  },
+  {
+   "id": "pompki",
+   "name": "Pompki",
+   "muscles": "Klatka i triceps",
+   "tip": "Ciało proste od głowy do pięt. Łokcie skosem do tyłu, nie szeroko na boki.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: nogi na krześle albo 3 sekundy w dół."
+  },
+  {
+   "id": "podchwyt",
+   "name": "Podciąganie z wolnym opuszczaniem",
+   "muscles": "Plecy i biceps",
+   "tip": "Wejdź nad drążek z krzesła, dłonie do siebie. Opuszczaj się 3–5 sekund do prostych rąk.",
+   "hold": false,
+   "tempo": [
+    1,
+    0.6,
+    4,
+    1
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Spróbuj dziś jednego pełnego podciągnięcia, potem wolne opuszczanie."
+  },
+  {
+   "id": "boki",
+   "name": "Unoszenie ramion bokiem",
+   "muscles": "Boki barków",
+   "tip": "Łokcie lekko ugięte. Unoś do wysokości barków, bez bujania.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": true,
+   "harder": "Następnym razem: sekunda pauzy na górze."
+  },
+  {
+   "id": "mlotkowe",
+   "name": "Uginanie młotkowe",
+   "muscles": "Biceps i przedramię",
+   "tip": "Kciuki do góry. Łokcie zostają przy tułowiu.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": true,
+   "harder": "Następnym razem: 3 sekundy opuszczania."
+  },
+  {
+   "id": "bulgarski",
+   "name": "Wykroki bułgarskie",
+   "muscles": "Uda i pośladki",
+   "tip": "Ciężar na przedniej stopie. Tylna noga tylko pomaga w równowadze.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": true,
+   "harder": "Następnym razem: dołóż do plecaka jedną książkę."
+  },
+  {
+   "id": "nogi",
+   "name": "Unoszenie nóg leżąc",
+   "muscles": "Brzuch",
+   "tip": "Dół pleców cały czas przy podłodze. Jeśli się odrywa, ugnij kolana.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: proste nogi i wolniejsze opuszczanie."
+  },
+  {
+   "id": "pompki_wyzej",
+   "name": "Pompki z nogami wyżej",
+   "muscles": "Góra klatki, barki i triceps",
+   "tip": "Krzesło oparte o ścianę. Brzuch napięty, biodra nie opadają.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: wyżej nogi albo pauza nad podłogą."
+  },
+  {
+   "id": "pompki_trudne",
+   "name": "Pompki z nogami wyżej i pauzą",
+   "muscles": "Góra klatki, barki i triceps",
+   "tip": "3 sekundy w dół, 2 sekundy pauzy nad podłogą. Krzesło oparte o ścianę, biodra nie opadają.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    2
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: załóż lekki plecak, 1–2 książki."
+  },
+  {
+   "id": "wioslo",
+   "name": "Wiosłowanie jedną ręką",
+   "muscles": "Plecy",
+   "tip": "Plecy proste, łokieć prowadź w stronę biodra.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "Przyciągnij",
+    "Zatrzymaj",
+    "Opuść",
+    "Wyprostuj"
+   ],
+   "weights": true,
+   "harder": "Następnym razem: pauza 1 sekundę przy biodrze."
+  },
+  {
+   "id": "triceps",
+   "name": "Prostowanie ramion nad głową",
+   "muscles": "Triceps",
+   "tip": "Jeden hantel w obu dłoniach. Łokcie blisko głowy, rusza się tylko przedramię.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "Wyprostuj",
+    "Góra",
+    "Opuść",
+    "Dół"
+   ],
+   "weights": true,
+   "harder": "Następnym razem: 3 sekundy opuszczania."
+  },
+  {
+   "id": "rdl",
+   "name": "Martwy ciąg z podparciem stopy",
+   "muscles": "Tył ud i pośladki",
+   "tip": "Biodra do tyłu, plecy proste, ciężar blisko nogi. Zejdź trochę poniżej kolana. Tylna stopa tylko lekko podpiera.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": true,
+   "harder": "Następnym razem: tylna stopa ledwo dotyka ziemi."
+  },
+  {
+   "id": "plank_bok",
+   "name": "Plank bokiem",
+   "muscles": "Boki brzucha",
+   "tip": "Łokieć pod barkiem. Ciało w jednej linii, biodra wysoko.",
+   "hold": true,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: dłużej, aż do 60 sekund."
+  },
+  {
+   "id": "pompki_wolne",
+   "name": "Pompki w wolnym tempie",
+   "muscles": "Klatka i triceps",
+   "tip": "5 sekund w dół, sekunda pauzy nad podłogą i mocno w górę.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    5,
+    1
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: pauza 2 sekundy nad podłogą."
+  },
+  {
+   "id": "nachwyt",
+   "name": "Podciąganie nachwytem",
+   "muscles": "Plecy",
+   "tip": "Dłonie szerzej niż barki. Łokcie prowadź w dół, do żeber.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: 3 sekundy opuszczania w każdym powtórzeniu."
+  },
+  {
+   "id": "uginanie",
+   "name": "Uginanie hantli",
+   "muscles": "Biceps",
+   "tip": "Dłonie przez cały ruch skierowane do przodu i do góry. Łokcie zostają przy tułowiu.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": true,
+   "harder": "Następnym razem: 3 sekundy opuszczania."
+  },
+  {
+   "id": "zwis",
+   "name": "Zwis na drążku",
+   "muscles": "Przedramiona i plecy",
+   "tip": "Barki ściągnięte w dół, nie przy uszach.",
+   "hold": true,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: dłużej, aż do 60 sekund."
+  },
+  {
+   "id": "przysiad",
+   "name": "Przysiady z pauzą",
+   "muscles": "Uda i pośladki",
+   "tip": "Całe stopy na ziemi, kolana w stronę palców. Na dole 2 sekundy pauzy.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    2
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": true,
+   "harder": "Następnym razem: 3 sekundy pauzy na dole."
+  },
+  {
+   "id": "pike",
+   "name": "Pompki z biodrami w górze",
+   "muscles": "Barki i triceps",
+   "tip": "Biodra wysoko, ciało jak odwrócone V. Głowa idzie w dół, trochę przed dłonie. Szyja luźna.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: 3 sekundy w dół albo stopy na niskim stopniu."
+  },
+  {
+   "id": "wioslo2",
+   "name": "Wiosłowanie plecakiem oburącz",
+   "muscles": "Plecy",
+   "tip": "Pochyl się prawie do poziomu, plecy proste. Przyciągnij plecak do dołu żeber i ściągnij łopatki.",
+   "hold": false,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "Przyciągnij",
+    "Zatrzymaj",
+    "Opuść",
+    "Wyprostuj"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: dołóż do plecaka jedną książkę."
+  },
+  {
+   "id": "plank",
+   "name": "Plank przodem",
+   "muscles": "Brzuch",
+   "tip": "Łokcie dokładnie pod barkami, przedramiona do przodu. Ciało proste od głowy do pięt, biodra nie opadają.",
+   "hold": true,
+   "tempo": [
+    1.2,
+    0.4,
+    3,
+    0.4
+   ],
+   "words": [
+    "W górę",
+    "Góra",
+    "W dół",
+    "Dół"
+   ],
+   "weights": false,
+   "harder": "Następnym razem: dłużej, aż do 60 sekund."
+  }
+ ],
+ "plans": {
+  "A": [
+   {
+    "id": "pompki",
+    "sets": 3,
+    "low": 8,
+    "high": 15,
+    "seconds": false,
+    "note": "",
+    "rest": 90
+   },
+   {
+    "id": "podchwyt",
+    "sets": 3,
+    "low": 3,
+    "high": 5,
+    "seconds": false,
+    "note": "",
+    "rest": 90
+   },
+   {
+    "id": "boki",
+    "sets": 3,
+    "low": 12,
+    "high": 15,
+    "seconds": false,
+    "note": "",
+    "rest": 60
+   },
+   {
+    "id": "bulgarski",
+    "sets": 2,
+    "low": 8,
+    "high": 12,
+    "seconds": false,
+    "note": "na nogę",
+    "rest": 75
+   },
+   {
+    "id": "nogi",
+    "sets": 2,
+    "low": 8,
+    "high": 15,
+    "seconds": false,
+    "note": "",
+    "rest": 60
+   }
+  ],
+  "B": [
+   {
+    "id": "pike",
+    "sets": 3,
+    "low": 5,
+    "high": 10,
+    "seconds": false,
+    "note": "",
+    "rest": 90
+   },
+   {
+    "id": "wioslo",
+    "sets": 3,
+    "low": 10,
+    "high": 15,
+    "seconds": false,
+    "note": "na rękę",
+    "rest": 75
+   },
+   {
+    "id": "pompki_wyzej",
+    "sets": 2,
+    "low": 6,
+    "high": 12,
+    "seconds": false,
+    "note": "",
+    "rest": 90
+   },
+   {
+    "id": "rdl",
+    "sets": 2,
+    "low": 10,
+    "high": 15,
+    "seconds": false,
+    "note": "na nogę",
+    "rest": 75
+   },
+   {
+    "id": "plank_bok",
+    "sets": 2,
+    "low": 20,
+    "high": 40,
+    "seconds": true,
+    "note": "na stronę",
+    "rest": 60
+   }
+  ],
+  "C": [
+   {
+    "id": "pompki_wolne",
+    "sets": 3,
+    "low": 6,
+    "high": 10,
+    "seconds": false,
+    "note": "",
+    "rest": 90
+   },
+   {
+    "id": "zwis",
+    "sets": 3,
+    "low": 20,
+    "high": 30,
+    "seconds": true,
+    "note": "",
+    "rest": 75
+   },
+   {
+    "id": "boki",
+    "sets": 2,
+    "low": 12,
+    "high": 15,
+    "seconds": false,
+    "note": "",
+    "rest": 60
+   },
+   {
+    "id": "przysiad",
+    "sets": 3,
+    "low": 12,
+    "high": 15,
+    "seconds": false,
+    "note": "",
+    "rest": 75
+   },
+   {
+    "id": "plank",
+    "sets": 2,
+    "low": 30,
+    "high": 45,
+    "seconds": true,
+    "note": "",
+    "rest": 60
+   }
+  ]
+ },
+ "push": {
+  "pompki": [
+   {
+    "id": "pompki_lozko",
+    "low": 8,
+    "high": 12
+   },
+   {
+    "id": "pompki",
+    "low": 8,
+    "high": 15
+   },
+   {
+    "id": "pompki_wyzej",
+    "low": 8,
+    "high": 15
+   },
+   {
+    "id": "pompki_trudne",
+    "low": 6,
+    "high": 12
+   }
+  ],
+  "pompki_wyzej": [
+   {
+    "id": "pompki_lozko",
+    "low": 8,
+    "high": 12
+   },
+   {
+    "id": "pompki_wyzej",
+    "low": 6,
+    "high": 12
+   },
+   {
+    "id": "pompki_wyzej",
+    "low": 8,
+    "high": 15
+   },
+   {
+    "id": "pompki_trudne",
+    "low": 6,
+    "high": 12
+   }
+  ],
+  "pompki_wolne": [
+   {
+    "id": "pompki_lozko",
+    "low": 8,
+    "high": 12
+   },
+   {
+    "id": "pompki_wolne",
+    "low": 6,
+    "high": 10
+   },
+   {
+    "id": "pompki_trudne",
+    "low": 5,
+    "high": 10
+   },
+   {
+    "id": "pompki_trudne",
+    "low": 6,
+    "high": 12
+   }
+  ]
+ },
+ "levels": [
+  "z rękami na łóżku",
+  "klasyczne",
+  "z nogami na krześle",
+  "z nogami na krześle i pauzą"
+ ]
+}

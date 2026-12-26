@@ -2,7 +2,7 @@ import AppIntents
 import Foundation
 
 /// Dane z opaski: skrót czyta je ze Zdrowia i przekazuje tutaj, bo przy darmowym podpisie aplikacja nie ma dostępu do HealthKit.
-/// Zapisujemy surowe próbki, a sumowanie i liczenie nocy robi strona (pullBand w index.html).
+/// Zapisujemy surowe próbki, a sumowanie i liczenie nocy robi BandMath.
 enum Band {
     static let changed = Notification.Name("opaska-zmiana")
     private static let limit = 10_000

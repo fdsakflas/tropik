@@ -1,13 +1,14 @@
 # Progress
 
-Domowy trening, nawyki, kroki, przypomnienia i alarm w jednej aplikacji na iPhone'a.
+Skupienie, plan dnia, sen, nawyki i domowy trening w jednej aplikacji na iPhone'a. SwiftUI, iOS 26.1 lub nowszy.
 
-- `www/`: cała aplikacja jako strona. Ta sama strona działa w przeglądarce i w iPhonie.
-- `App/`: część iPhone'a: zapis danych, kroki, powiadomienia, alarm, dolny pasek Liquid Glass, pauza ze Skrótów, kroki i sen z opaski (skrót czyta je ze Zdrowia, bo przy darmowym podpisie AltStore gubi uprawnienie HealthKit).
+- `App/`: aplikacja. Dane są w `Dane*.swift`, ekrany w plikach `*View.swift`, postać 3D (Metal) w `Postac*.swift`.
+- `Testy/`: testy danych, w tym zgodności z zapisem z poprzedniej wersji.
+- `narzedzia/postac.js`: eksport postaci, animacji i miniatur z dawnej wersji w `www/` do `App/`.
 - `project.yml`: opis projektu dla XcodeGen. Plik `.xcodeproj` powstaje z niego i nie trafia do repozytorium.
 
-Każda zmiana na `main` buduje w zakładce Actions plik `Tropik.ipa` bez podpisu. Podpisuje go AltStore przy instalacji.
+Zmiana na `natywna` uruchamia testy i zrzuty z symulatora (gałąź `projekt-ekrany`). Zmiana na `main` buduje niepodpisany plik `Tropik.ipa` (gałąź `gotowe-ipa`).
 
-Dane zostają w telefonie. Aplikacja niczego nie wysyła.
+Kroki i sen z opaski przychodzą ze Zdrowia przez aplikację Skróty, bo podpis darmowym kontem Apple usuwa uprawnienie HealthKit. Dane zostają w telefonie, aplikacja niczego nie wysyła.
 
-Postać 3D: Human Base Meshes, Blender Studio (CC0). Silnik 3D: three.js (MIT). Czcionka: Archivo (OFL).
+Postać 3D: Human Base Meshes, Blender Studio (CC0).

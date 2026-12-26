@@ -4,5 +4,3 @@ Payload/
 *.xcodeproj/
 Info.plist
 .DS_Store
-Nowa/Info.plist
-Nowa/*.xcodeproj

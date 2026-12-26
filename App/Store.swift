@@ -8,6 +8,8 @@ enum Store {
 
     static func read() -> String? { valid(file) ?? valid(spare) }
 
+    static var exists: Bool { FileManager.default.fileExists(atPath: file.path) }
+
     static func write(_ json: String) -> Bool {
         guard isValid(json) else { return false }
         let fm = FileManager.default

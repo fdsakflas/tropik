@@ -1,7 +1,7 @@
 import Foundation
 import UserNotifications
 
-/// Lokalne powiadomienia. Listę liczy strona (funkcja reminders), tu tylko podmieniamy ją w całości.
+/// Lokalne powiadomienia. Listę liczy Dane.powiadomienia, tu tylko podmieniamy ją w całości.
 @MainActor
 enum Reminders {
     private static let prefix = "plan-"
