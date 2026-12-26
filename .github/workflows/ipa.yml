@@ -1,0 +1,33 @@
+name: Zbuduj Tropik.ipa
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - name: Kompilacja bez podpisu (podpisuje AltStore)
+        run: |
+          set -o pipefail
+          xcodebuild -project Tropik.xcodeproj -scheme Tropik -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Spakowanie do .ipa
+        run: |
+          APP=build/Build/Products/Release-iphoneos/Tropik.app
+          test -f "$APP/Tropik" && test -f "$APP/www/index.html" && test -f "$APP/www/assets.json" && test -f "$APP/www/fonts/archivo.css"
+          mkdir Payload && cp -R "$APP" Payload/
+          zip -qry Tropik.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tropik
+          path: Tropik.ipa
+          if-no-files-found: error
