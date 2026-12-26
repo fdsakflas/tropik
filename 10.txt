@@ -1,0 +1,25 @@
+2 [201,437] Skróty
+9 [201,422] Uchwyt arkusza = Połowa ekranu
+48 [173,451] Próbki aplikacji Zdrowie
+9 [80,515] Wymaż zmienną
+43 [80,503] Backspace
+48 [80,528] Wymaż zmienną
+9 [200,515] Pokaż czynność
+43 [201,503] Pokaż
+48 [201,528] Pokaż czynność
+9 [321,515] Return
+43 [322,504] Klawiatura Z Kompaktowym Szewronem Skierowanym W Lewo
+48 [321,528] Return
+48 [102,590] Nazwa zmiennej
+48 [56,640] Typ
+9 [293,640] Próbka zdrowia
+48 [287,640] Próbka zdrowia
+48 [201,701] Pobierz
+9 [201,745] Wartość
+48 [72,745] Wartość
+43 [348,745] Zaznaczone
+9 [201,795] Typ
+9 [201,845] Jednostka
+1 [376,648] Pasek przewijania pionowego, 2 strony = 0%
+1 [376,648] Pasek przewijania pionowego, 2 strony = 0%
+24 [201,640] Pasek narzędzi
