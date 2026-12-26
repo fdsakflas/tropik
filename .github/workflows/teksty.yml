@@ -12,8 +12,11 @@ jobs:
       - run: |
           cat > a.py <<'P'
           import plistlib,glob,os,re,subprocess
-          rs=glob.glob('/Library/Developer/CoreSimulator/Volumes/iOS_*/Library/Developer/CoreSimulator/Profiles/Runtimes/*.simruntime/Contents/Resources/RuntimeRoot')
-          print(rs); r=sorted(rs)[-1]
+          import json
+          rt=json.loads(subprocess.check_output(['xcrun','simctl','list','runtimes','-j']))['runtimes']
+          rt=[x for x in rt if x.get('isAvailable') and 'iOS' in x['name']]
+          print([(x['name'],x.get('runtimeRoot')) for x in rt]); r=rt[-1].get('runtimeRoot') or rt[-1]['bundlePath']+'/Contents/Resources/RuntimeRoot'
+          print(r)
           pat=re.compile(r'health sample|is opened|run immediately|run after confirm|start date|end date|is in the last|^source$|^sleep$|^steps$|^value$|^type$|^add filter$|^app$|automation|date format|is today|^asleep|^in bed$|^awake$|^core$|^deep$|^rem$|new shortcut|add action|^duration$|^all$|^days?$|select variable|^clear variable',re.I)
           dirs=[]
           for d in ('System/Library/PrivateFrameworks/ActionKit.framework','System/Library/PrivateFrameworks/WorkflowKit.framework','System/Library/PrivateFrameworks/WorkflowUI.framework','System/Library/PrivateFrameworks/WorkflowEditor.framework','System/Library/PrivateFrameworks/ContentKit.framework','System/Library/PrivateFrameworks/HealthUI.framework','System/Library/Frameworks/HealthKit.framework','Applications/Shortcuts.app','System/Library/PrivateFrameworks/VoiceShortcuts.framework'):
@@ -33,5 +36,5 @@ jobs:
                 if isinstance(v,str) and pat.search(k): print(os.path.basename(x),os.path.basename(f),'|',k[:80],'|',v)
           print(os.listdir(r+'/Applications'))
           P
-          mkdir w; python3 a.py > w/out.txt 2>&1; cd w; git init -q -b gotowe-teksty; git add -A; git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm t
+          mkdir w; python3 a.py > w/out.txt 2>&1 || true; cd w; git init -q -b gotowe-teksty; git add -A; git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm t
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gotowe-teksty
