@@ -1,7 +1,7 @@
 name: Zbuduj Tropik.ipa
 on:
   push:
-    branches: [main]
+    branches: [main, natywna]
     paths: [App/**, project.yml, .github/workflows/ipa.yml]
   workflow_dispatch:
 permissions:

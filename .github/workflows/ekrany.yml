@@ -10,6 +10,10 @@ jobs:
   zrzuty:
     runs-on: xcode-27
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [Testy, TestyEkranow/Przejscie/testSkupienieITikTok, TestyEkranow/Przejscie/testCalyTrening, TestyEkranow/Przejscie/testPozostaleEkrany]
     steps:
       - uses: actions/checkout@v4
       - name: Kompilacja i testy
@@ -30,16 +34,16 @@ jobs:
           set -o pipefail
           buduj() {
             xcodebuild -project Tropik.xcodeproj -scheme Tropik -configuration Debug -destination "$2" -derivedDataPath build \
-              CODE_SIGNING_ALLOWED=NO ARCHS=arm64 "$1" 2>&1 \
+              CODE_SIGNING_ALLOWED=NO ARCHS=arm64 "$1" ${3:-} 2>&1 \
               | grep -v builtin- | grep -E "error:|warning: .*(nil|unused|main actor)|BUILD|TEST|Test Case.*(passed|failed)" | sort -u | tee -a ekrany/kompilacja.txt
           }
           buduj build-for-testing 'generic/platform=iOS Simulator'
           wait $START || true
-          buduj test-without-building "id=$ID" || BLAD=1
-          cp /tmp/progress-ekrany/*.png ekrany/ 2>/dev/null || true
+          buduj test-without-building "id=$ID" "-only-testing:${{ matrix.test }}" || BLAD=1
+          cp /tmp/progress-ekrany/* ekrany/ 2>/dev/null || true
           exit ${BLAD:-0}
       - name: Zrzuty
-        if: always() && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[zrzuty]'))
+        if: always() && matrix.test == 'Testy' && (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[zrzuty]'))
         env:
           WSZYSTKIE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: |
@@ -71,10 +75,11 @@ jobs:
           if [ -n "$WSZYSTKIE" ]; then for c in $(python3 -c "import json;print(*[e['id'] for e in json.load(open('App/Postac/cwiczenia.json'))['exercises']])"); do CZEKAJ=3 zdjecie p-$c "" -ekran trening -podglad $c; done; fi
           cp ~/Library/Logs/DiagnosticReports/Tropik*.ips ekrany/ 2>/dev/null || true
           if [ -n "$WSZYSTKIE" ]; then sips -Z 1000 ekrany/p-*.png >/dev/null; fi
-      - name: Zapis na gałęzi projekt-ekrany
+      - name: Zapis wyniku na osobnej gałęzi
         if: always()
         run: |
+          G="projekt-ekrany-$(basename "${{ matrix.test }}")"
           mkdir wynik && cp -R ekrany/. wynik/ && cd wynik
-          git init -q -b projekt-ekrany && git add -A
+          git init -q -b "$G" && git add -A
           git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Budowa ${{ github.run_number }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" projekt-ekrany
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$G"

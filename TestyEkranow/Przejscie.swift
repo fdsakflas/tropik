@@ -13,6 +13,20 @@ final class Przejscie: XCTestCase {
         app.launch()
     }
 
+    /// Po błędzie zostaje obraz i opis ekranu, na którym test stanął.
+    override func tearDown() async throws {
+        guard let r = testRun, r.failureCount + r.unexpectedExceptionCount > 0 else { return }
+        zrzut("BLAD")
+        try? app.debugDescription.write(to: folder.appendingPathComponent("BLAD.txt"), atomically: true, encoding: .utf8)
+    }
+
+    /// Otwiera link tak, jak robi to skrót. iOS może najpierw zapytać o zgodę.
+    private func link() {
+        XCUIDevice.shared.system.open(URL(string: "tropik://pauza?app=tiktok")!)
+        let b = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons.element(boundBy: 1)
+        if b.waitForExistence(timeout: 2) { b.tap() }
+    }
+
     private func zrzut(_ n: String) {
         Thread.sleep(forTimeInterval: 0.7)
         try? app.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("u-\(n).png"))
@@ -49,13 +63,13 @@ final class Przejscie: XCTestCase {
         dotknij("Zwiń")
         dotknij("Profil")
         jest("Połączenia")
-        XCUIDevice.shared.system.open(URL(string: "tropik://pauza?app=tiktok")!)
+        link()
         jest("Teraz nauka")
         zrzut("tiktok-nad-profilem")
         dotknij("Wracam")
         dotknij("Skończ wcześniej")
         jest("Nauka bez telefonu")
-        XCUIDevice.shared.system.open(URL(string: "tropik://pauza?app=tiktok")!)
+        link()
         jest("Na pewno TikTok?")
         zrzut("pauza")
         dotknij("Jednak nie")
