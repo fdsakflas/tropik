@@ -121,7 +121,7 @@ final class Przejscie: XCTestCase {
         XCTAssertTrue(guzik.exists)
         zrzut("pobudka")
         guzik.press(forDuration: 6)
-        jest("Dzień dobry")
+        XCTAssertTrue(guzik.waitForNonExistence(timeout: 10), "Ekran budzika nie zamknął się po przytrzymaniu")
         app.tabBars.buttons["Dziś"].tap()
         dotknij("Profil")
         let w = app.buttons["Czas na passę"].firstMatch
