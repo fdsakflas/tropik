@@ -2,6 +2,7 @@ name: Zbuduj Tropik.ipa
 on:
   push:
     branches: [main]
+    paths: [App/**, www/**, project.yml, .github/workflows/ipa.yml]
   workflow_dispatch:
 permissions:
   contents: read
