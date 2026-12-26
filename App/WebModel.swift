@@ -88,9 +88,7 @@ final class WebModel: NSObject, ObservableObject {
             Band.clear()
             return true
         case "shortcuts":
-            // Sama aplikacja Skróty albo gotowy skrót „Opaska”, po którym iOS wraca do Progress.
-            let run = "shortcuts://x-callback-url/run-shortcut?name=Opaska&x-success=tropik%3A%2F%2Fopaska"
-            guard let url = URL(string: body["run"] as? Bool == true ? run : "shortcuts://") else { return false }
+            guard let url = URL(string: "shortcuts://") else { return false }
             return await UIApplication.shared.open(url)
         case "askNotif":
             await Reminders.ask()

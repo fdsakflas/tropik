@@ -424,7 +424,14 @@ async function pullBand(){if(!NAT||!D.profile.done)return;if(!useBand(await nat(
 window.tropikOpaska=pullBand;
 const bandWhen=()=>{const d=new Date(D.band.at);return (fmt(d)===today()?'dziś':fmt(d)===dayAgo(1)?'wczoraj':d.getDate()+' '+MON[d.getMonth()])+' o '+pad(d.getHours())+':'+pad(d.getMinutes())};
 const bandState=()=>!D.band?'Kroki i sen z Mi Band':D.band.bad?'Skrót wymaga poprawki':!D.band.steps&&!D.band.sleep?'Skrót działa, ale Zdrowie nie ma danych':`Ostatnie dane ${bandWhen()}`;
-function bandSheet(){return `<h2 class="d">Mi Band</h2>TODO`}
+function bandSheet(){const st=(t,x)=>`<details class="bs"><summary>${t}</summary><ol class="info">${x.map(q=>`<li>${q}</li>`).join('')}</ol></details>`;
+  return `<h2 class="d">${D.band?'Mi Band':'Połącz Mi Band'}</h2><p class="note">${D.band?bandState()+'.':'Skrót na iPhonie czyta kroki i sen ze Zdrowia i podaje je do Progress. Ustawiasz go raz, zajmie to około 10 minut.'}</p>
+  <div class="group">${st('1. Mi Fitness',['Profil, potem Dane innych firm, potem Zdrowie.','Włącz kroki i sen.','Zsynchronizuj opaskę i sprawdź w Zdrowiu, czy pojawiły się kroki z Mi Fitness.'])}
+  ${st('2. Kroki',['Skróty, Nowy skrót.','Dodaj „Znajdź próbki aplikacji Zdrowie” i pozwól na dostęp do kroków.','Dodaj filtr. Zmień „Wartość” na „Źródło” i wybierz Mi Fitness.','Dodaj „Zapisz kroki z opaski”. Pierwsze pole wypełni się samo.','Dotknij „Data początkowa”, nad klawiaturą wybierz „Próbki aplikacji Zdrowie”, potem dotknij jej w polu i zaznacz „Data początkowa”.'])}
+  ${st('3. Sen',['W tym samym skrócie dodaj drugi raz „Znajdź próbki aplikacji Zdrowie”.','Zmień typ na Sen i pozwól na dostęp.','Dodaj filtr: Źródło to Mi Fitness.','Dodaj „Zapisz sen z opaski”. W polach dat zaznacz „Data początkowa” i „Data końcowa”.'])}
+  ${st('4. Uruchamianie samo',['W tym samym skrócie dotknij „Automatyzacja” i wybierz „Aplikacja”.','Wybierz Progress, „Jest otwierana” i „Uruchom od razu”.'])}</div>
+  <p class="note">Otwieraj Mi Fitness raz dziennie, bo wtedy opaska oddaje dane. Kroki z iPhone’a i opaski nie dodają się, liczy się większa liczba.</p>
+  <button type="button" class="cta" data-a="bandopen">Otwórz Skróty</button><button type="button" class="lnk" data-a="close">Zamknij</button>`}
 const DN=[[1,'pn'],[2,'wt'],[3,'śr'],[4,'cz'],[5,'pt'],[6,'so'],[0,'nd']];
 const daysRow=(k,v)=>`<div class="days">${DN.map(([d,n])=>`<button type="button" class="${v.includes(d)?'on':''}" data-a="rday" data-k="${k}" data-v="${d}" aria-pressed="${v.includes(d)}">${n}</button>`).join('')}</div>`;
 const onoff=(k,on,t,c,ic,sub='')=>`<div class="li i"><span class="ico ${c}">${svg(ic)}</span><span class="t">${t}${sub?`<small>${sub}</small>`:''}</span><button type="button" class="sw" role="switch" aria-checked="${on}" data-a="ron" data-k="${k}" aria-label="${t}"></button></div>`;
@@ -546,7 +553,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-go]
   else if(a==='iosset')nat('settings');
   else if(a==='band')sheet(bandSheet());
   else if(a==='bandopen')nat('shortcuts');
-  else if(a==='bandrun')nat('shortcuts',{run:true});
   else if(a==='ron'){const k=b.dataset.k,o=k==='alarm'?D.alarm:D.rem[k],set=()=>{const c=document.querySelector('.scr.on .scroll'),y=c.scrollTop;save();render();document.querySelector('.scr.on .scroll').scrollTop=y};
     if(o.on){o.on=false;set()}else nat(k==='alarm'?'askAlarm':'askNotif').then(x=>{if(x)NS=x;if((k==='alarm'?NS.alarm:NS.notif)==='ok'){if(k==='alarm')o.t=D.profile.wake;o.on=true}set()})}
   else if(a==='rday'){const o=b.dataset.k==='alarm'?D.alarm:D.rem.train,v=+b.dataset.v,c=document.querySelector('.scr.on .scroll'),y=c.scrollTop;o.d=o.d.includes(v)?o.d.filter(x=>x!==v):[...o.d,v].sort();save();render();document.querySelector('.scr.on .scroll').scrollTop=y}

@@ -24,7 +24,9 @@ final class K: XCTestCase {
           let q = a.split(separator: " ").compactMap { Double($0) }
           let c = app.coordinate(withNormalizedOffset: .zero).withOffset(.init(dx: q[0], dy: q[1]))
           if p[0] == "xy" { c.tap() } else { c.press(forDuration: 1.2) }
-        case "type": app.typeText(a.replacingOccurrences(of: "\\n", with: "\n"))
+        case "type":
+          guard app.keyboards.firstMatch.waitForExistence(timeout: 3) else { log += "BRAK klawiatury\n"; continue }
+          app.typeText(a.replacingOccurrences(of: "\\n", with: "\n"))
         case "tap":
           let all = app.descendants(matching: .any)
           var e = all.matching(NSPredicate(format: "label == %@", a)).firstMatch
