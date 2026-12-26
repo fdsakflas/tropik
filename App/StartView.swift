@@ -49,7 +49,7 @@ struct PrzygotowanieView: View {
                 Section {
                     krok("Połącz opaskę", "Kroki i sen przyjdą ze Zdrowia same.", "heart.fill", dane.opaskaDziala) { OpaskaView() }
                     krok("Zatrzymaj TikToka w czasie nauki", "Jeden skrót w aplikacji Skróty.", "hand.raised.fill", tiktok != nil) { TikTokView() }
-                    krok("Powiadomienia na opasce", "Włącz Progress w Mi Fitness.", "applewatch.radiowaves.left.and.right", false) { PowiadomieniaOpaskiView() }
+                    krok("Powiadomienia na opasce", "Jedno ustawienie w Mi Fitness.", "applewatch.radiowaves.left.and.right", false) { PowiadomieniaOpaskiView() }
                 } footer: { Text("Możesz to zrobić teraz albo później w Profilu.") }
             }
             .navigationTitle("Przygotuj Progress").navigationBarTitleDisplayMode(.large)
@@ -117,7 +117,7 @@ struct PowiadomieniaOpaskiView: View {
     var body: some View {
         List {
             Section {
-                Kroki(["W Mi Fitness otwórz stronę opaski.", "Wybierz Powiadomienia i połączenia, potem Powiadomienia aplikacji.", "Włącz powiadomienia niestandardowe i zaznacz Progress."])
+                Kroki(["W Mi Fitness otwórz stronę opaski.", "Wybierz Powiadomienia i połączenia, potem Powiadomienia aplikacji.", "Przewiń na sam dół i włącz „Inne”."])
             } footer: { Text("Opaska zawibruje na koniec nauki, na koniec przerwy i przy przypomnieniach. Mi Fitness musi działać w tle.") }
         }
         .arkusz("Powiadomienia na opasce")

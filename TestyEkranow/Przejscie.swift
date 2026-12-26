@@ -136,7 +136,9 @@ final class Przejscie: XCTestCase {
         zrzut("profil-dol")
         app.swipeDown()
         for (wiersz, tytul) in [("Mi Band", "1. Mi Fitness"), ("TikTok w czasie nauki", "Dla rodzica"), ("Powiadomienia na opasce", "Wybierz Powiadomienia i połączenia, potem Powiadomienia aplikacji.")] {
-            app.buttons.containing(.staticText, identifier: wiersz).firstMatch.tap()
+            let w = app.buttons.containing(.staticText, identifier: wiersz).firstMatch
+            for _ in 0..<4 where !w.exists || !w.isHittable { app.swipeUp(velocity: .slow) }
+            w.tap()
             jest(tytul)
             zrzut("pomoc-\(wiersz.prefix(6))")
             app.navigationBars.buttons.firstMatch.tap()
