@@ -20,15 +20,22 @@ jobs:
           d=json.load(sys.stdin)['devices']
           r=sorted((k for k in d if re.search(r'iOS-\d+-\d+$',k) and d[k]),key=lambda k:[int(p) for p in re.findall(r'\d+',k)])[-1]
           print([x for x in d[r] if re.match(r'iPhone \d+( Pro)?$',x['name'])][0]['udid'])")
-          echo "$ID" > /tmp/id; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" >/dev/null
+          echo "$ID" > /tmp/id
+          (xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" >/dev/null
           xcrun simctl spawn "$ID" defaults write -g AppleICUForce24HourTime -bool true
           xcrun simctl spawn "$ID" defaults write -g AppleLocale pl_PL
-          xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"
+          xcrun simctl shutdown "$ID"; xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" >/dev/null) &
+          START=$!
           brew install xcodegen >/dev/null && xcodegen generate
           set -o pipefail
-          xcodebuild -project Tropik.xcodeproj -scheme Tropik -configuration Debug \
-            -destination "id=$ID" -derivedDataPath build CODE_SIGNING_ALLOWED=NO ARCHS=arm64 test 2>&1 \
-            | tee /tmp/log | grep -E "error:|BUILD|TEST|Test Case.*(passed|failed)" | sort -u | tee ekrany/kompilacja.txt
+          buduj() {
+            xcodebuild -project Tropik.xcodeproj -scheme Tropik -configuration Debug -destination "$2" -derivedDataPath build \
+              CODE_SIGNING_ALLOWED=NO ARCHS=arm64 "$1" 2>&1 \
+              | grep -E "error:|BUILD|TEST|Test Case.*(passed|failed)" | sort -u | tee -a ekrany/kompilacja.txt
+          }
+          buduj build-for-testing 'generic/platform=iOS Simulator'
+          wait $START || true
+          buduj test-without-building "id=$ID"
       - name: Zrzuty
         run: |
           ID=$(cat /tmp/id); APP=pl.tropik.trening

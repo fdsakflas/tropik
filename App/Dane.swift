@@ -16,11 +16,6 @@ final class Dane {
         let text = Store.read()
         zapisDziala = text != nil || !Store.exists
         raw = text.flatMap { (try? JSONSerialization.jsonObject(with: Data($0.utf8))) as? [String: Any] } ?? [:]
-        // Wcześniej budzik miał osobną godzinę. Teraz pobudka jest jedna, więc wygrywa godzina włączonego budzika.
-        if var p = raw["profile"] as? [String: Any], let a = raw["alarm"] as? [String: Any], (a["on"] as? NSNumber)?.boolValue == true, let t = a["t"] as? String {
-            p["wake"] = t
-            raw["profile"] = p
-        }
         #if DEBUG
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd'T'HH:mm"
@@ -28,6 +23,11 @@ final class Dane {
         #else
         przesuniecie = 0
         #endif
+        // Wcześniej budzik miał osobną godzinę. Teraz pobudka jest jedna, więc wygrywa godzina włączonego budzika.
+        if var p = raw["profile"] as? [String: Any], let a = raw["alarm"] as? [String: Any], (a["on"] as? NSNumber)?.boolValue == true, let t = a["t"] as? String {
+            p["wake"] = t
+            raw["profile"] = p
+        }
     }
 
     var teraz: Date { Date().addingTimeInterval(przesuniecie) }
