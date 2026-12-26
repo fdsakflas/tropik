@@ -8,7 +8,7 @@ struct GlassBar: View {
     private static let tabs: [(id: String, title: String, icon: String)] = [
         ("dzis", "Dziś", "house"),
         ("tren", "Trening", "dumbbell"),
-        ("naw", "Nawyki", "checkmark.circle"),
+        ("naw", "Nawyki", "checklist"),
         ("post", "Postępy", "chart.bar"),
         ("prof", "Profil", "person"),
     ]
